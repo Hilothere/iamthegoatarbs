@@ -221,6 +221,7 @@ local HUBS_BY_PLACE = {
     [84448037861644]  = "nbjza_urbanreload.enc",
     [155615604]       = "cabql_prisonlife.enc",
     [122446657157717] = "lsenp_sniperarena.enc",
+    [104715542330896] = "bznds_blockspin.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -260,6 +261,7 @@ local HUBS_BY_GAME = {
     [10769552054]  = "nbjza_urbanreload.enc",
     [73885730]      = "cabql_prisonlife.enc",
     [9534705677]    = "lsenp_sniperarena.enc",
+    [6765805766]     = "bznds_blockspin.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -346,6 +348,9 @@ local HUBS_BY_NAME = {
     ["Prison Life"] = "cabql_prisonlife.enc",
     ["Sniper Arena"] = "lsenp_sniperarena.enc",
     ["[🦃BLACKFRIDAY] Sniper Arena"] = "lsenp_sniperarena.enc",
+    ["BlockSpin"] = "bznds_blockspin.enc",
+    ["BlockSpin 🔪"] = "bznds_blockspin.enc",
+    ["BlockSpin 🔪 "] = "bznds_blockspin.enc",
 }
 
 local Ophyn = loadstring(game:HttpGet("https://ophyn.space/interface"))()
@@ -1109,6 +1114,7 @@ Ophyn.new({
             { Name = "Urban Reload", File = "nbjza_urbanreload.enc", Place = 84448037861644 },
             { Name = "Prison Life", File = "cabql_prisonlife.enc", Place = 155615604 },
             { Name = "Sniper Arena", File = "lsenp_sniperarena.enc", Place = 122446657157717 },
+            { Name = "BlockSpin", File = "bznds_blockspin.enc", Place = 104715542330896 },
         }
 
         for _, entry in ipairs(GAME_BUTTONS) do
