@@ -1117,6 +1117,70 @@ Ophyn.new({
             { Name = "BlockSpin", File = "bznds_blockspin.enc", Place = 104715542330896 },
         }
 
+        local TeleportService = game:GetService("TeleportService")
+        local Players = game:GetService("Players")
+        local localPlayer = Players.LocalPlayer
+
+        local function joinGameEntry(entry)
+            if entry.Place == game.PlaceId then
+                Library:Notify({
+                    Title    = SCRIPT_NAME,
+                    Content  = "You are already in " .. entry.Name,
+                    Type     = "Info",
+                    Duration = 3,
+                })
+                return
+            end
+
+            Library:Notify({
+                Title    = SCRIPT_NAME,
+                Content  = "Joining " .. entry.Name .. "...",
+                Type     = "Success",
+                Duration = 3,
+            })
+            task.spawn(function()
+                local ok, err = pcall(function()
+                    TeleportService:Teleport(entry.Place, localPlayer)
+                end)
+                if not ok then
+                    Library:Notify({
+                        Title    = SCRIPT_NAME,
+                        Content  = "Could not join " .. entry.Name .. ": " .. tostring(err),
+                        Type     = "Error",
+                        Duration = 5,
+                    })
+                end
+            end)
+        end
+
+        if Window.Home then
+            local homeGames = Window.Home:SubTab({ Name = "Supported Games", Icon = "gamepad-2" })
+            if homeGames then
+                homeGames:Paragraph({
+                    Title   = "Quick join",
+                    Content = "Tap a game to teleport there. Rejoin this hub after the teleport to load its hub automatically.",
+                })
+                for _, entry in ipairs(GAME_BUTTONS) do
+                    homeGames:Button({
+                        Title    = entry.Name,
+                        Desc     = "Place ID " .. tostring(entry.Place),
+                        Icon     = "gamepad-2",
+                        Callback = function()
+                            joinGameEntry(entry)
+                        end
+                    })
+                end
+                Window.Home:Button({
+                    Title    = "Supported Games",
+                    Desc     = "Open the quick-join list",
+                    Icon     = "gamepad-2",
+                    Callback = function()
+                        Window.Home:SelectSubTab(homeGames)
+                    end
+                })
+            end
+        end
+
         for _, entry in ipairs(GAME_BUTTONS) do
             local thisFile = entry.File
             local isActive = detectedFile == thisFile
