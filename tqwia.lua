@@ -1119,7 +1119,9 @@ Ophyn.new({
             { Name = "BlockSpin", File = "bznds_blockspin.enc", Place = 104715542330896 },
         }
 
-        local GuiService = game:GetService("GuiService")
+        local TeleportService = game:GetService("TeleportService")
+        local Players = game:GetService("Players")
+        local localPlayer = Players.LocalPlayer
 
         local function joinGameEntry(entry)
             if entry.Place == game.PlaceId then
@@ -1132,25 +1134,20 @@ Ophyn.new({
                 return
             end
 
-            local joinUrl = "https://www.roblox.com/games/start?placeId=" .. tostring(entry.Place)
-            pcall(function()
-                setclipboard(joinUrl)
-            end)
-
             Library:Notify({
                 Title    = SCRIPT_NAME,
-                Content  = "Opening " .. entry.Name .. " via Roblox. Link copied as backup.",
+                Content  = "Joining " .. entry.Name .. "...",
                 Type     = "Success",
-                Duration = 4,
+                Duration = 3,
             })
             task.spawn(function()
                 local ok, err = pcall(function()
-                    GuiService:OpenBrowserWindow(joinUrl)
+                    TeleportService:Teleport(entry.Place, localPlayer)
                 end)
                 if not ok then
                     Library:Notify({
                         Title    = SCRIPT_NAME,
-                        Content  = "Could not open browser: " .. tostring(err) .. ". Link copied.",
+                        Content  = "Could not join " .. entry.Name .. ": " .. tostring(err),
                         Type     = "Error",
                         Duration = 5,
                     })
@@ -1161,12 +1158,12 @@ Ophyn.new({
         if SupportedGamesTab then
             SupportedGamesTab:Paragraph({
                 Title   = "Quick join",
-                Content = "Tap a game to open its official Roblox join link. This avoids Error 773 from restricted third-party teleports. Rejoin this hub after joining to load that game's hub automatically.",
+                Content = "Tap a game to teleport there. Rejoin this hub after the teleport to load that game's hub automatically.",
             })
             for _, entry in ipairs(GAME_BUTTONS) do
                 SupportedGamesTab:Button({
                     Title    = entry.Name,
-                    Desc     = "Open official join link",
+                    Desc     = "Place ID " .. tostring(entry.Place),
                     Icon     = "gamepad-2",
                     Callback = function()
                         joinGameEntry(entry)
