@@ -121,7 +121,7 @@ do
 				local acDeadline = os.clock() + 6
 				repeat
 					pcall(function()
-						antiCheat = Knit[service](Knit, dec("416e7469436865617453657276696365"))
+						antiCheat = Knit[service]("AntiCheatService")
 					end)
 					if antiCheat then break end
 					task.wait()
