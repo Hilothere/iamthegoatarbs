@@ -213,6 +213,7 @@ local HUBS_BY_PLACE = {
     [107535308163741] = "bilgq_hussvalley.enc",
     [14839650434]     = "aadgg_collegefootball2.enc",
     [73148702508017] = "upvuh_elly.enc",
+    [13822889]        = "nvvel_lumbertycoon2.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -244,6 +245,7 @@ local HUBS_BY_GAME = {
     [10764627709] = "bilgq_hussvalley.enc",
     [5113572498]   = "aadgg_collegefootball2.enc",
     [10772947345] = "upvuh_elly.enc",
+    [2471084]      = "nvvel_lumbertycoon2.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -312,6 +314,9 @@ local HUBS_BY_NAME = {
     ["ЭЛЛИ [ELLY]"] = "upvuh_elly.enc",
     ["ЭЛЛИ"] = "upvuh_elly.enc",
     ["ELLY"] = "upvuh_elly.enc",
+    ["🌳 Lumber Tycoon 2"] = "nvvel_lumbertycoon2.enc",
+    ["Lumber Tycoon 2"] = "nvvel_lumbertycoon2.enc",
+    ["LT2"] = "nvvel_lumbertycoon2.enc",
 }
 
 local Ophyn = loadstring(game:HttpGet("https://ophyn.space/interface"))()
@@ -1067,6 +1072,7 @@ Ophyn.new({
             { Name = "Huss Valley", File = "bilgq_hussvalley.enc", Place = 107535308163741 },
             { Name = "College Football 2", File = "aadgg_collegefootball2.enc", Place = 14839650434 },
             { Name = "ЭЛЛИ [ELLY]", File = "upvuh_elly.enc", Place = 73148702508017 },
+            { Name = "🌳 Lumber Tycoon 2", File = "nvvel_lumbertycoon2.enc", Place = 13822889 },
         }
 
         for _, entry in ipairs(GAME_BUTTONS) do
