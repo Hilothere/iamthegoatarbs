@@ -530,6 +530,8 @@ Ophyn.new({
             },
         })
 
+        local SupportedGamesTab = Window:CreateTab({ Name = "Supported Games", Icon = "gamepad-2" })
+
         local CRIMSON = Color3.fromRGB(244, 74, 94)
 
         local function isGrey(c)
@@ -1153,29 +1155,18 @@ Ophyn.new({
             end)
         end
 
-        if Window.Home then
-            local homeGames = Window.Home:SubTab({ Name = "Supported Games", Icon = "gamepad-2" })
-            if homeGames then
-                homeGames:Paragraph({
-                    Title   = "Quick join",
-                    Content = "Tap a game to teleport there. Rejoin this hub after the teleport to load its hub automatically.",
-                })
-                for _, entry in ipairs(GAME_BUTTONS) do
-                    homeGames:Button({
-                        Title    = entry.Name,
-                        Desc     = "Place ID " .. tostring(entry.Place),
-                        Icon     = "gamepad-2",
-                        Callback = function()
-                            joinGameEntry(entry)
-                        end
-                    })
-                end
-                Window.Home:Button({
-                    Title    = "Supported Games",
-                    Desc     = "Open the quick-join list",
+        if SupportedGamesTab then
+            SupportedGamesTab:Paragraph({
+                Title   = "Quick join",
+                Content = "Tap a game to teleport there. Rejoin this hub after the teleport to load its hub automatically.",
+            })
+            for _, entry in ipairs(GAME_BUTTONS) do
+                SupportedGamesTab:Button({
+                    Title    = entry.Name,
+                    Desc     = "Place ID " .. tostring(entry.Place),
                     Icon     = "gamepad-2",
                     Callback = function()
-                        Window.Home:SelectSubTab(homeGames)
+                        joinGameEntry(entry)
                     end
                 })
             end
