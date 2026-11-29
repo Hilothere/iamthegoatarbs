@@ -217,6 +217,7 @@ local HUBS_BY_PLACE = {
     [17698425045]    = "fkqzp_fightinaschool.enc",
     [13772394625]    = "ujpel_bladeball.enc",
     [9825515356]      = "zvjyk_hoodcustoms.enc",
+    [114234929420007] = "gxrgx_bloxstrike.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -252,6 +253,7 @@ local HUBS_BY_GAME = {
     [6061766680]   = "fkqzp_fightinaschool.enc",
     [4777817887]   = "ujpel_bladeball.enc",
     [3634139746]   = "zvjyk_hoodcustoms.enc",
+    [7633926880]   = "gxrgx_bloxstrike.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -330,6 +332,8 @@ local HUBS_BY_NAME = {
     ["Blade Ball"] = "ujpel_bladeball.enc",
     ["Blade Ball Hub"] = "ujpel_bladeball.enc",
     ["Hood Customs"] = "zvjyk_hoodcustoms.enc",
+    ["BloxStrike"] = "gxrgx_bloxstrike.enc",
+    ["[ZOMBIES!] BloxStrike"] = "gxrgx_bloxstrike.enc",
 }
 
 local Ophyn = loadstring(game:HttpGet("https://ophyn.space/interface"))()
@@ -1089,6 +1093,7 @@ Ophyn.new({
             { Name = "[CREWS] fight in a school", File = "fkqzp_fightinaschool.enc", Place = 17698425045 },
             { Name = "Blade Ball", File = "ujpel_bladeball.enc", Place = 13772394625 },
             { Name = "Hood Customs", File = "zvjyk_hoodcustoms.enc", Place = 9825515356 },
+            { Name = "BloxStrike", File = "gxrgx_bloxstrike.enc", Place = 114234929420007 },
         }
 
         for _, entry in ipairs(GAME_BUTTONS) do
