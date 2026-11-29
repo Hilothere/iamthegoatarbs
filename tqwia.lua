@@ -219,6 +219,7 @@ local HUBS_BY_PLACE = {
     [9825515356]      = "zvjyk_hoodcustoms.enc",
     [114234929420007] = "gxrgx_bloxstrike.enc",
     [84448037861644]  = "nbjza_urbanreload.enc",
+    [155615604]       = "cabql_prisonlife.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -256,6 +257,7 @@ local HUBS_BY_GAME = {
     [3634139746]   = "zvjyk_hoodcustoms.enc",
     [7633926880]   = "gxrgx_bloxstrike.enc",
     [10769552054]  = "nbjza_urbanreload.enc",
+    [73885730]      = "cabql_prisonlife.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -339,6 +341,7 @@ local HUBS_BY_NAME = {
     ["Urban Reload"] = "nbjza_urbanreload.enc",
     ["[🍁Thanksgiving] Urban Reload"] = "nbjza_urbanreload.enc",
     ["[⚔️RANKED] Urban Reload"] = "nbjza_urbanreload.enc",
+    ["Prison Life"] = "cabql_prisonlife.enc",
 }
 
 local Ophyn = loadstring(game:HttpGet("https://ophyn.space/interface"))()
@@ -1100,6 +1103,7 @@ Ophyn.new({
             { Name = "Hood Customs", File = "zvjyk_hoodcustoms.enc", Place = 9825515356 },
             { Name = "BloxStrike", File = "gxrgx_bloxstrike.enc", Place = 114234929420007 },
             { Name = "Urban Reload", File = "nbjza_urbanreload.enc", Place = 84448037861644 },
+            { Name = "Prison Life", File = "cabql_prisonlife.enc", Place = 155615604 },
         }
 
         for _, entry in ipairs(GAME_BUTTONS) do
