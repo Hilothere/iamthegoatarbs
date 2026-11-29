@@ -214,6 +214,7 @@ local HUBS_BY_PLACE = {
     [14839650434]     = "aadgg_collegefootball2.enc",
     [73148702508017] = "upvuh_elly.enc",
     [13822889]        = "nvvel_lumbertycoon2.enc",
+    [17698425045]    = "fkqzp_fightinaschool.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -246,6 +247,7 @@ local HUBS_BY_GAME = {
     [5113572498]   = "aadgg_collegefootball2.enc",
     [10772947345] = "upvuh_elly.enc",
     [2471084]      = "nvvel_lumbertycoon2.enc",
+    [6061766680]   = "fkqzp_fightinaschool.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -317,6 +319,10 @@ local HUBS_BY_NAME = {
     ["🌳 Lumber Tycoon 2"] = "nvvel_lumbertycoon2.enc",
     ["Lumber Tycoon 2"] = "nvvel_lumbertycoon2.enc",
     ["LT2"] = "nvvel_lumbertycoon2.enc",
+    ["[CREWS] fight in a school"] = "fkqzp_fightinaschool.enc",
+    ["fight in a school"] = "fkqzp_fightinaschool.enc",
+    ["Fight In A School"] = "fkqzp_fightinaschool.enc",
+    ["FIAS"] = "fkqzp_fightinaschool.enc",
 }
 
 local Ophyn = loadstring(game:HttpGet("https://ophyn.space/interface"))()
@@ -1073,6 +1079,7 @@ Ophyn.new({
             { Name = "College Football 2", File = "aadgg_collegefootball2.enc", Place = 14839650434 },
             { Name = "ЭЛЛИ [ELLY]", File = "upvuh_elly.enc", Place = 73148702508017 },
             { Name = "🌳 Lumber Tycoon 2", File = "nvvel_lumbertycoon2.enc", Place = 13822889 },
+            { Name = "[CREWS] fight in a school", File = "fkqzp_fightinaschool.enc", Place = 17698425045 },
         }
 
         for _, entry in ipairs(GAME_BUTTONS) do
