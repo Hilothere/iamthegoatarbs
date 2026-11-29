@@ -212,6 +212,7 @@ local HUBS_BY_PLACE = {
     [94217045453265] = "fidjw_duelinggrounds.enc",
     [107535308163741] = "bilgq_hussvalley.enc",
     [14839650434]     = "aadgg_collegefootball2.enc",
+    [73148702508017] = "upvuh_elly.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -242,6 +243,7 @@ local HUBS_BY_GAME = {
     [9051406594]   = "fidjw_duelinggrounds.enc",
     [10764627709] = "bilgq_hussvalley.enc",
     [5113572498]   = "aadgg_collegefootball2.enc",
+    [10772947345] = "upvuh_elly.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -307,6 +309,9 @@ local HUBS_BY_NAME = {
     ["[CLANS 🛡️] College Football 2 🏈"] = "aadgg_collegefootball2.enc",
     ["College Football 2"] = "aadgg_collegefootball2.enc",
     ["CFB 2"] = "aadgg_collegefootball2.enc",
+    ["ЭЛЛИ [ELLY]"] = "upvuh_elly.enc",
+    ["ЭЛЛИ"] = "upvuh_elly.enc",
+    ["ELLY"] = "upvuh_elly.enc",
 }
 
 local Ophyn = loadstring(game:HttpGet("https://ophyn.space/interface"))()
@@ -1061,6 +1066,7 @@ Ophyn.new({
             { Name = "[💥FINAL BOSS] Dueling Grounds ⚔️", File = "fidjw_duelinggrounds.enc", Place = 94217045453265 },
             { Name = "Huss Valley", File = "bilgq_hussvalley.enc", Place = 107535308163741 },
             { Name = "College Football 2", File = "aadgg_collegefootball2.enc", Place = 14839650434 },
+            { Name = "ЭЛЛИ [ELLY]", File = "upvuh_elly.enc", Place = 73148702508017 },
         }
 
         for _, entry in ipairs(GAME_BUTTONS) do
