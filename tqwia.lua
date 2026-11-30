@@ -222,6 +222,7 @@ local HUBS_BY_PLACE = {
     [155615604]       = "cabql_prisonlife.enc",
     [122446657157717] = "lsenp_sniperarena.enc",
     [104715542330896] = "bznds_blockspin.enc",
+    [10449761463]     = "acxho_tsb.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -262,6 +263,7 @@ local HUBS_BY_GAME = {
     [73885730]      = "cabql_prisonlife.enc",
     [9534705677]    = "lsenp_sniperarena.enc",
     [6765805766]     = "bznds_blockspin.enc",
+    [3808081382]     = "acxho_tsb.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -351,6 +353,8 @@ local HUBS_BY_NAME = {
     ["BlockSpin"] = "bznds_blockspin.enc",
     ["BlockSpin 🔪"] = "bznds_blockspin.enc",
     ["BlockSpin 🔪 "] = "bznds_blockspin.enc",
+    ["The Strongest Battlegrounds"] = "acxho_tsb.enc",
+    ["The Strongest Battle Grounds"] = "acxho_tsb.enc",
 }
 
 local Ophyn = loadstring(game:HttpGet("https://ophyn.space/interface"))()
@@ -1117,6 +1121,7 @@ Ophyn.new({
             { Name = "Prison Life", File = "cabql_prisonlife.enc", Place = 155615604 },
             { Name = "Sniper Arena", File = "lsenp_sniperarena.enc", Place = 122446657157717 },
             { Name = "BlockSpin", File = "bznds_blockspin.enc", Place = 104715542330896 },
+            { Name = "The Strongest Battlegrounds", File = "acxho_tsb.enc", Place = 10449761463 },
         }
 
         local TeleportService = game:GetService("TeleportService")
