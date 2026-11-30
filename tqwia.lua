@@ -402,65 +402,158 @@ Ophyn.new({
             local HttpService = game:GetService("HttpService")
             local Players = game:GetService("Players")
             local UIS = game:GetService("UserInputService")
+            local Stats = game:GetService("Stats")
+            local LocalizationService = game:GetService("LocalizationService")
 
             local Player = Players.LocalPlayer
-            local VERSION = "1.0"
+            local VERSION = "Free"
 
-            local Device = UIS.TouchEnabled and not UIS.KeyboardEnabled
-                and "MOBILE"
-                or "PC"
+            local Device = UIS.TouchEnabled and not UIS.KeyboardEnabled and "MOBILE" or "PC"
+
+            local function GetExecutor()
+                if identifyexecutor then
+                    local success, name = pcall(identifyexecutor)
+                    if success and name and name ~= "" then
+                        return name
+                    end
+                end
+
+                local checks = {
+                    ["Synapse X"] = syn or getgenv().syn,
+                    ["Script-Ware"] = is_sirhurt_closure or sirhurt,
+                    ["Krnl"] = Krnl or getgenv().Krnl,
+                    ["Fluxus"] = fluxus or getgenv().fluxus,
+                    ["Wave"] = Wave or getgenv().Wave,
+                    ["Solara"] = Solara or getgenv().Solara,
+                    ["Xeno"] = Xeno or getgenv().Xeno,
+                    ["Delta"] = Delta or getgenv().Delta,
+                    ["Codex"] = Codex or getgenv().Codex,
+                    ["Valyse"] = Valyse or getgenv().Valyse,
+                    ["Electron"] = Electron or getgenv().Electron,
+                    ["Arceus X"] = Arceus or getgenv().Arceus,
+                    ["Hydrogen"] = Hydrogen or getgenv().Hydrogen,
+                    ["Zenith"] = Zenith or getgenv().Zenith,
+                    ["Volcano"] = Volcano or getgenv().Volcano,
+                    ["Macsploit"] = Macsploit or getgenv().Macsploit,
+                    ["Evon"] = Evon or getgenv().Evon,
+                    ["Comet"] = Comet or getgenv().Comet,
+                    ["Potassium"] = Potassium or getgenv().Potassium,
+                    ["Swift"] = Swift or getgenv().Swift,
+                    ["Luna"] = Luna or getgenv().Luna,
+                    ["Seliware"] = Seliware or getgenv().Seliware,
+                    ["JJSploit"] = JJSploit or getgenv().JJSploit,
+                    ["Velocity"] = Velocity or getgenv().Velocity,
+                    ["Frost"] = Frost or getgenv().Frost,
+                    ["Nihon"] = Nihon or getgenv().Nihon,
+                    ["Awp"] = Awp or getgenv().Awp,
+                    ["Kaitun"] = Kaitun or getgenv().Kaitun,
+                    ["Trigon"] = Trigon or getgenv().Trigon,
+                    ["Celery"] = Celery or getgenv().Celery,
+                    ["WeAreDevs"] = WeAreDevs or getgenv().WeAreDevs,
+                }
+
+                for name, check in pairs(checks) do
+                    if check then return name end
+                end
+                return "Unknown"
+            end
+
+            local Country = "Unknown"
+            pcall(function()
+                Country = LocalizationService:GetCountryRegionForPlayerAsync(Player)
+            end)
+
+            local OnlineFriends = 0
+            local TotalFriends = 0
+
+            pcall(function()
+                OnlineFriends = #Player:GetFriendsOnline()
+            end)
+
+            pcall(function()
+                local pages = Players:GetFriendsAsync(Player.UserId)
+                local count = 0
+                while true do
+                    local items = pages:GetCurrentPage()
+                    count += #items
+                    if pages.IsFinished then break end
+                    pages:AdvanceToNextPageAsync()
+                end
+                TotalFriends = count
+            end)
+
+            local Ping = "Unknown"
+            pcall(function()
+                Ping = Stats.Network.ServerStatsItem["Data Ping"]:GetValueString()
+            end)
+
+            local ExecutorName = GetExecutor()
+            local AccountAge = Player.AccountAge
+            local CreationDate = os.date("%Y-%m-%d", os.time() - (AccountAge * 86400))
+            local DisplayName = Player.DisplayName
+            local PlaceName = game.Name
+            local PlaceId = game.PlaceId
+            local JobId = game.JobId
+            local PlayerCount = #Players:GetPlayers()
+            local ProfileLink = "https://www.roblox.com/users/" .. Player.UserId .. "/profile"
+            local AvatarUrl = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. Player.UserId .. "&width=420&height=420&format=png"
 
             local WEBHOOK = "https://ptb.discord.com/api/webhooks/1576092527256408155/fm2oTQ4w0uvDyj6LFIwBmZFNBJlvmFtv2fozp1E8HLfwEwOpNzLCkmve1MjZaJsYqGz5"
 
             local Payload = {
-                username = "FATALITY",
-
+                username = "FATALITY FREE",
                 embeds = {{
                     author = {
-                        name = "F A T A L I T Y  /  LOGGER"
+                        name = "FATALITY FREE"
+
                     },
 
-                    title = "◆ LOGGER INITIALIZED",
+                    title = "Session Initialized",
+                    url = ProfileLink,
 
-                    description = table.concat({
-                        "```ansi",
-                        "\27[1;31m       F A T A L I T Y\27[0m",
-                        "\27[1;90m       PREMIUM LOGGER\27[0m",
-                        "```",
-                        "",
-                        "A new FATALITY session has been initialized.",
-                        "",
-                        "> **Status:** `ACTIVE`",
-                        "",
-                        "━━━━━━━━━━━━━━━━━━━━━━━━"
-                    }, "\n"),
+                    description = "```ansi\n\27[1;31mF A T A L I T Y\27[0m\n\27[1;37mFREE LOGGER\27[0m```\n\n**" .. Player.Name .. "** has been logged.",
 
-                    color = 0xB00020,
+                    color = 0xDC143C, 
+
+                    thumbnail = {
+                        url = AvatarUrl
+                    },
 
                     fields = {
                         {
-                            name = "◆ PLAYER INFORMATION",
-                            value = "**Username**\n```" .. Player.Name ..
-                                "```\n**User ID**\n```" ..
-                                tostring(Player.UserId) .. "```",
+                            name = "👤 Player",
+                            value = "**Username:** `" .. Player.Name .. "`\n**Display Name:** `" .. DisplayName .. "`\n**User ID:** `" .. Player.UserId .. "`",
                             inline = true
                         },
                         {
-                            name = "◆ SESSION INFORMATION",
-                            value = "**Device**\n```" .. Device ..
-                                "```\n**Version**\n```" .. VERSION .. "```",
+                            name = "📅 Account",
+                            value = "**Age:** `" .. AccountAge .. " days`\n**Created:** `" .. CreationDate .. "`\n**Country:** `" .. Country .. "`",
                             inline = true
                         },
                         {
-                            name = "◆ LOGGER STATUS",
-                            value = "**Status**\n```ONLINE```\n**Loaded At**\n```" ..
-                                os.date("%Y-%m-%d %H:%M:%S") .. "```",
+                            name = "💻 Client",
+                            value = "**Executor:** `" .. ExecutorName .. "`\n**Device:** `" .. Device .. "`\n**Ping:** `" .. Ping .. "`",
+                            inline = true
+                        },
+                        {
+                            name = "👥 Friends",
+                            value = "**Online:** `" .. OnlineFriends .. "`\n**Total:** `" .. TotalFriends .. "`",
+                            inline = true
+                        },
+                        {
+                            name = "🎮 Game",
+                            value = "**Name:** `" .. PlaceName .. "`\n**Place ID:** `" .. PlaceId .. "`\n**Job ID:** `" .. JobId .. "`\n**Players:** `" .. PlayerCount .. "`",
+                            inline = false
+                        },
+                        {
+                            name = "🔗 Profile",
+                            value = "[View Roblox Profile](" .. ProfileLink .. ")",
                             inline = false
                         }
                     },
 
                     footer = {
-                        text = "FATALITY  •  LOGGER"
+                        text = "FATALITY FREE  •  " .. os.date("%Y-%m-%d %H:%M:%S")
                     },
 
                     timestamp = DateTime.now():ToIsoDate()
