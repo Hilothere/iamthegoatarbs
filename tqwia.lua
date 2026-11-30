@@ -223,6 +223,7 @@ local HUBS_BY_PLACE = {
     [122446657157717] = "lsenp_sniperarena.enc",
     [104715542330896] = "bznds_blockspin.enc",
     [10449761463]     = "acxho_tsb.enc",
+    [142823291]       = "nzesc_murdermystery2.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -264,6 +265,7 @@ local HUBS_BY_GAME = {
     [9534705677]    = "lsenp_sniperarena.enc",
     [6765805766]     = "bznds_blockspin.enc",
     [3808081382]     = "acxho_tsb.enc",
+    [66654135]        = "nzesc_murdermystery2.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -355,6 +357,8 @@ local HUBS_BY_NAME = {
     ["BlockSpin 🔪 "] = "bznds_blockspin.enc",
     ["The Strongest Battlegrounds"] = "acxho_tsb.enc",
     ["The Strongest Battle Grounds"] = "acxho_tsb.enc",
+    ["Murder Mystery 2"] = "nzesc_murdermystery2.enc",
+    ["MM2"] = "nzesc_murdermystery2.enc",
 }
 
 local Ophyn = loadstring(game:HttpGet("https://ophyn.space/interface"))()
@@ -1122,6 +1126,7 @@ Ophyn.new({
             { Name = "Sniper Arena", File = "lsenp_sniperarena.enc", Place = 122446657157717 },
             { Name = "BlockSpin", File = "bznds_blockspin.enc", Place = 104715542330896 },
             { Name = "The Strongest Battlegrounds", File = "acxho_tsb.enc", Place = 10449761463 },
+            { Name = "Murder Mystery 2", File = "nzesc_murdermystery2.enc", Place = 142823291 },
         }
 
         local TeleportService = game:GetService("TeleportService")
