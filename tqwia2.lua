@@ -149,7 +149,7 @@ local SCRIPT_VERSION = "v1.0"
 local LOGO_ID        = "rbxassetid://111703486778396"
 
 local g = (type(getgenv) == "function" and getgenv()) or _G
-local ROOT = g.FATALITY_ROOT or "https://raw.githubusercontent.com/Hilothere/iamthegoatarbs/refs/heads/main/"
+local ROOT = g.FATALITY_ROOT or "https://raw.githubusercontent.com/Hilothere/iamthegoatarbs/main/"
 local KEY = "heheboi.mp4"
 
 local function base64Decode(input)
