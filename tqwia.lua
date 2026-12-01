@@ -223,6 +223,7 @@ local HUBS_BY_PLACE = {
     [122446657157717] = "lsenp_sniperarena.enc",
     [104715542330896] = "bznds_blockspin.enc",
     [10449761463]     = "acxho_tsb.enc",
+    [18668065416] = "ruqdt_bluelockrivals.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -264,6 +265,7 @@ local HUBS_BY_GAME = {
     [9534705677]    = "lsenp_sniperarena.enc",
     [6765805766]     = "bznds_blockspin.enc",
     [3808081382]     = "acxho_tsb.enc",
+    [6325068386] = "ruqdt_bluelockrivals.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -355,6 +357,9 @@ local HUBS_BY_NAME = {
     ["BlockSpin 🔪 "] = "bznds_blockspin.enc",
     ["The Strongest Battlegrounds"] = "acxho_tsb.enc",
     ["The Strongest Battle Grounds"] = "acxho_tsb.enc",
+    ["[QOL] Blue Lock: Rivals"] = "ruqdt_bluelockrivals.enc",
+    ["Blue Lock: Rivals"] = "ruqdt_bluelockrivals.enc",
+
 }
 
 local Ophyn = loadstring(game:HttpGet("https://ophyn.space/interface"))()
@@ -1229,6 +1234,7 @@ Ophyn.new({
             { Name = "Sniper Arena", File = "lsenp_sniperarena.enc", Place = 122446657157717 },
             { Name = "BlockSpin", File = "bznds_blockspin.enc", Place = 104715542330896 },
             { Name = "The Strongest Battlegrounds", File = "acxho_tsb.enc", Place = 10449761463 },
+            { Name = "[QOL] Blue Lock: Rivals", File = "ruqdt_bluelockrivals.enc", Place = 18668065416 },
         }
 
         local TeleportService = game:GetService("TeleportService")
