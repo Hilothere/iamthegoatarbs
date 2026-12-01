@@ -949,8 +949,22 @@ Ophyn.new({
                     tryCall(tab, { "SetTitle" }, value)
                 end
 
+                function wrapper:SubTab(options)
+                    options = options or {}
+                    local name = tostring(options.Title or options.Name or "SubTab")
+                    local mapped = { Name = name, Icon = options.Icon }
+                    if mapped.Icon == "fatality" then mapped.Icon = LOGO end
+                    local sub = tryCall(tab, { "SubTab", "AddSubTab" }, mapped)
+                    if not sub then return nil end
+                    local child = makeTab(sub, name)
+                    child.Parent = wrapper
+                    return child
+                end
+
                 wrapper.CreateSection = wrapper.Section
                 wrapper.AddSection = wrapper.Section
+                wrapper.CreateSubTab = wrapper.SubTab
+                wrapper.AddSubTab = wrapper.SubTab
                 wrapper.Entry = tab.Entry
 
                 return wrapper
