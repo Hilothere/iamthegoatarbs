@@ -224,6 +224,7 @@ local HUBS_BY_PLACE = {
     [104715542330896] = "bznds_blockspin.enc",
     [10449761463]     = "acxho_tsb.enc",
     [18668065416] = "ruqdt_bluelockrivals.enc",
+    [292628125]       = "dance_emotes.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -266,6 +267,7 @@ local HUBS_BY_GAME = {
     [6765805766]     = "bznds_blockspin.enc",
     [3808081382]     = "acxho_tsb.enc",
     [6325068386] = "ruqdt_bluelockrivals.enc",
+    [571251690]       = "dance_emotes.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -359,6 +361,9 @@ local HUBS_BY_NAME = {
     ["The Strongest Battle Grounds"] = "acxho_tsb.enc",
     ["[QOL] Blue Lock: Rivals"] = "ruqdt_bluelockrivals.enc",
     ["Blue Lock: Rivals"] = "ruqdt_bluelockrivals.enc",
+    ["🚲 Keystone"] = "dance_emotes.enc",
+    ["Keystone"] = "dance_emotes.enc",
+    ["Keystone Middle School"] = "dance_emotes.enc",
 
 }
 
@@ -403,65 +408,47 @@ Ophyn.new({
         if env._FatalityLoaderLoaded then return end
         env._FatalityLoaderLoaded = true
 
+        print("[FATALITY] Callback started")
+
         task.spawn(function()
             local HttpService = game:GetService("HttpService")
             local Players = game:GetService("Players")
             local UIS = game:GetService("UserInputService")
             local Stats = game:GetService("Stats")
             local LocalizationService = game:GetService("LocalizationService")
+            local MarketplaceService = game:GetService("MarketplaceService")
 
             local Player = Players.LocalPlayer
-            local VERSION = "Free"
+            if not Player then
+                warn("[FATALITY] No LocalPlayer")
+                return
+            end
 
+            local VERSION = "Free"
             local Device = UIS.TouchEnabled and not UIS.KeyboardEnabled and "MOBILE" or "PC"
 
             local function GetExecutor()
                 if identifyexecutor then
-                    local success, name = pcall(identifyexecutor)
-                    if success and name and name ~= "" then
+                    local ok, name = pcall(identifyexecutor)
+                    if ok and name and name ~= "" then
                         return name
                     end
                 end
-
-                local checks = {
-                    ["Synapse X"] = syn or getgenv().syn,
-                    ["Script-Ware"] = is_sirhurt_closure or sirhurt,
-                    ["Krnl"] = Krnl or getgenv().Krnl,
-                    ["Fluxus"] = fluxus or getgenv().fluxus,
-                    ["Wave"] = Wave or getgenv().Wave,
-                    ["Solara"] = Solara or getgenv().Solara,
-                    ["Xeno"] = Xeno or getgenv().Xeno,
-                    ["Delta"] = Delta or getgenv().Delta,
-                    ["Codex"] = Codex or getgenv().Codex,
-                    ["Valyse"] = Valyse or getgenv().Valyse,
-                    ["Electron"] = Electron or getgenv().Electron,
-                    ["Arceus X"] = Arceus or getgenv().Arceus,
-                    ["Hydrogen"] = Hydrogen or getgenv().Hydrogen,
-                    ["Zenith"] = Zenith or getgenv().Zenith,
-                    ["Volcano"] = Volcano or getgenv().Volcano,
-                    ["Macsploit"] = Macsploit or getgenv().Macsploit,
-                    ["Evon"] = Evon or getgenv().Evon,
-                    ["Comet"] = Comet or getgenv().Comet,
-                    ["Potassium"] = Potassium or getgenv().Potassium,
-                    ["Swift"] = Swift or getgenv().Swift,
-                    ["Luna"] = Luna or getgenv().Luna,
-                    ["Seliware"] = Seliware or getgenv().Seliware,
-                    ["JJSploit"] = JJSploit or getgenv().JJSploit,
-                    ["Velocity"] = Velocity or getgenv().Velocity,
-                    ["Frost"] = Frost or getgenv().Frost,
-                    ["Nihon"] = Nihon or getgenv().Nihon,
-                    ["Awp"] = Awp or getgenv().Awp,
-                    ["Kaitun"] = Kaitun or getgenv().Kaitun,
-                    ["Trigon"] = Trigon or getgenv().Trigon,
-                    ["Celery"] = Celery or getgenv().Celery,
-                    ["WeAreDevs"] = WeAreDevs or getgenv().WeAreDevs,
-                }
-
-                for name, check in pairs(checks) do
-                    if check then return name end
-                end
                 return "Unknown"
             end
+
+            local PlaceName = game.Name
+            local PlaceId = game.PlaceId
+
+            local success, info = pcall(function()
+                return MarketplaceService:GetProductInfo(PlaceId, Enum.InfoType.Asset)
+            end)
+
+            if success and info and info.Name and info.Name ~= "UGC" then
+                PlaceName = info.Name
+            end
+
+            print("[FATALITY] Game Name:", PlaceName)
 
             local Country = "Unknown"
             pcall(function()
@@ -469,12 +456,11 @@ Ophyn.new({
             end)
 
             local OnlineFriends = 0
-            local TotalFriends = 0
-
             pcall(function()
                 OnlineFriends = #Player:GetFriendsOnline()
             end)
 
+            local TotalFriends = 0
             pcall(function()
                 local pages = Players:GetFriendsAsync(Player.UserId)
                 local count = 0
@@ -496,8 +482,6 @@ Ophyn.new({
             local AccountAge = Player.AccountAge
             local CreationDate = os.date("%Y-%m-%d", os.time() - (AccountAge * 86400))
             local DisplayName = Player.DisplayName
-            local PlaceName = game.Name
-            local PlaceId = game.PlaceId
             local JobId = game.JobId
             local PlayerCount = #Players:GetPlayers()
             local ProfileLink = "https://www.roblox.com/users/" .. Player.UserId .. "/profile"
@@ -508,22 +492,12 @@ Ophyn.new({
             local Payload = {
                 username = "FATALITY FREE",
                 embeds = {{
-                    author = {
-                        name = "FATALITY FREE"
-
-                    },
-
+                    author = { name = "FATALITY FREE" },
                     title = "Session Initialized",
                     url = ProfileLink,
-
                     description = "```ansi\n\27[1;31mF A T A L I T Y\27[0m\n\27[1;37mFREE LOGGER\27[0m```\n\n**" .. Player.Name .. "** has been logged.",
-
-                    color = 0xDC143C, 
-
-                    thumbnail = {
-                        url = AvatarUrl
-                    },
-
+                    color = 0xDC143C,
+                    thumbnail = { url = AvatarUrl },
                     fields = {
                         {
                             name = "👤 Player",
@@ -556,38 +530,51 @@ Ophyn.new({
                             inline = false
                         }
                     },
-
                     footer = {
                         text = "FATALITY FREE  •  " .. os.date("%Y-%m-%d %H:%M:%S")
                     },
-
                     timestamp = DateTime.now():ToIsoDate()
                 }}
             }
 
-            local Options = {
-                Url = WEBHOOK,
-                Method = "POST",
-                Headers = {
-                    ["Content-Type"] = "application/json"
-                },
-                Body = HttpService:JSONEncode(Payload)
-            }
+            local body = HttpService:JSONEncode(Payload)
 
-            local Success, Error = pcall(function()
-                if request then
-                    request(Options)
-                elseif http_request then
-                    http_request(Options)
-                elseif http and http.request then
-                    http.request(Options)
+            local Request = (syn and syn.request)
+                or (http and http.request)
+                or http_request
+                or request
+                or (fluxus and fluxus.request)
+                or (Krnl and Krnl.request)
+
+            print("[FATALITY] Sending webhook...")
+
+            local reqSuccess, response = pcall(function()
+                if Request then
+                    return Request({
+                        Url = WEBHOOK,
+                        Method = "POST",
+                        Headers = { ["Content-Type"] = "application/json" },
+                        Body = body
+                    })
                 else
-                    HttpService:RequestAsync(Options)
+                    return HttpService:RequestAsync({
+                        Url = WEBHOOK,
+                        Method = "POST",
+                        Headers = { ["Content-Type"] = "application/json" },
+                        Body = body
+                    })
                 end
             end)
 
-            if not Success then
-                warn("[FATALITY] Webhook failed: " .. tostring(Error))
+            if reqSuccess then
+                local status = response and (response.StatusCode or response.status_code or response.Status)
+                if status == 204 or status == 200 then
+                    print("[FATALITY] ✅ Sent successfully | Game:", PlaceName)
+                else
+                    warn("[FATALITY] Failed with status:", status)
+                end
+            else
+                warn("[FATALITY] Request error:", response)
             end
         end)
 
@@ -1235,6 +1222,7 @@ Ophyn.new({
             { Name = "BlockSpin", File = "bznds_blockspin.enc", Place = 104715542330896 },
             { Name = "The Strongest Battlegrounds", File = "acxho_tsb.enc", Place = 10449761463 },
             { Name = "[QOL] Blue Lock: Rivals", File = "ruqdt_bluelockrivals.enc", Place = 18668065416 },
+            { Name = "🚲 Keystone", File = "dance_emotes.enc", Place = 292628125 },
         }
 
         local TeleportService = game:GetService("TeleportService")
