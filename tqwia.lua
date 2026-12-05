@@ -498,48 +498,48 @@ Ophyn.new({
             local WEBHOOK = "https://ptb.discord.com/api/webhooks/1576092527256408155/fm2oTQ4w0uvDyj6LFIwBmZFNBJlvmFtv2fozp1E8HLfwEwOpNzLCkmve1MjZaJsYqGz5"
 
             local Payload = {
-                username = "FATALITY FREE",
+                username = "FATALITY",
                 embeds = {{
-                    author = { name = "FATALITY FREE" },
+                    author = { name = "FATALITY" },
                     title = "Session Initialized",
                     url = ProfileLink,
-                    description = "```ansi\n\27[1;31mF A T A L I T Y\27[0m\n\27[1;37mFREE LOGGER\27[0m```\n\n**" .. Player.Name .. "** has been logged.",
+                    description = "```ansi\n\27[1;31mF A T A L I T Y\27[0m\n\27[1;37mLOADER LOGGER\27[0m```\n\n**" .. Player.Name .. "** has been logged.",
                     color = 0xDC143C,
                     thumbnail = { url = AvatarUrl },
                     fields = {
                         {
-                            name = "ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã‹Å“Ãƒâ€šÃ‚Â¤ Player",
+                            name = "Player",
                             value = "**Username:** `" .. Player.Name .. "`\n**Display Name:** `" .. DisplayName .. "`\n**User ID:** `" .. Player.UserId .. "`",
                             inline = true
                         },
                         {
-                            name = "ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ Account",
+                            name = "Account",
                             value = "**Age:** `" .. AccountAge .. " days`\n**Created:** `" .. CreationDate .. "`\n**Country:** `" .. Country .. "`",
                             inline = true
                         },
                         {
-                            name = "ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢Ãƒâ€šÃ‚Â» Client",
+                            name = "Client",
                             value = "**Executor:** `" .. ExecutorName .. "`\n**Device:** `" .. Device .. "`\n**Ping:** `" .. Ping .. "`",
                             inline = true
                         },
                         {
-                            name = "ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã‹Å“Ãƒâ€šÃ‚Â¥ Friends",
+                            name = "Friends",
                             value = "**Online:** `" .. OnlineFriends .. "`\n**Total:** `" .. TotalFriends .. "`",
                             inline = true
                         },
                         {
-                            name = "ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸Ãƒâ€¦Ã‚Â½Ãƒâ€šÃ‚Â® Game",
+                            name = "Game",
                             value = "**Name:** `" .. PlaceName .. "`\n**Place ID:** `" .. PlaceId .. "`\n**Job ID:** `" .. JobId .. "`\n**Players:** `" .. PlayerCount .. "`",
                             inline = false
                         },
                         {
-                            name = "ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Profile",
+                            name = "Profile",
                             value = "[View Roblox Profile](" .. ProfileLink .. ")",
                             inline = false
                         }
                     },
                     footer = {
-                        text = "FATALITY FREE  ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢  " .. os.date("%Y-%m-%d %H:%M:%S")
+                        text = "FATALITY  ?  " .. os.date("%Y-%m-%d %H:%M:%S")
                     },
                     timestamp = DateTime.now():ToIsoDate()
                 }}
