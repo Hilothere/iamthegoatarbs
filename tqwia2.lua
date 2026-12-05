@@ -1329,11 +1329,13 @@ Ophyn.new({
             local detail = "placeId=" .. tostring(game.PlaceId) .. " gameId=" .. tostring(game.GameId)
             Library:Notify({
                 Title    = SCRIPT_NAME,
-                Content  = "No hub for this game (" .. detail .. ")",
+                Content  = "No hub for this game (" .. detail .. "). RCFA can be executed manually.",
                 Type     = "Warning",
                 Duration = 5,
             })
             warn("[FATALITY] No hub for this game - " .. detail)
+            showRCFAUnsupportedPrompt()
+            Window:LoadAutoload()
             return
         end
 
