@@ -270,6 +270,7 @@ local HUBS_BY_GAME = {
     [3808081382]     = "acxho_tsb.enc",
     [6325068386] = "ruqdt_bluelockrivals.enc",
     [571251690]       = "dance_emotes.enc",
+    [8948061308] = "jdsap_aptestingplace.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -603,6 +604,161 @@ Ophyn.new({
             })
         end)
 
+        local CRIMSON = Color3.fromRGB(244, 74, 94)
+
+        local function resolveHub()
+            local placeId = game.PlaceId
+            if HUBS_BY_PLACE[placeId] then
+                return HUBS_BY_PLACE[placeId]
+            end
+
+            local gameId = game.GameId
+            if HUBS_BY_GAME[gameId] then
+                return HUBS_BY_GAME[gameId]
+            end
+
+            local okInfo, info = pcall(function()
+                return game:GetService("MarketplaceService"):GetProductInfo(placeId)
+            end)
+            if okInfo and info and HUBS_BY_NAME[info.Name] then
+                return HUBS_BY_NAME[info.Name]
+            end
+        end
+
+        local function showRCFAUnsupportedPrompt()
+            local CoreGui = game:GetService("CoreGui")
+            local Players = game:GetService("Players")
+            local parentGui = CoreGui
+            local okParent = pcall(function() return CoreGui.Name end)
+            if not okParent then
+                parentGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+            end
+
+            local old = parentGui:FindFirstChild("FatalityRCFAPrompt")
+            if old then old:Destroy() end
+
+            local gui = Instance.new("ScreenGui")
+            gui.Name = "FatalityRCFAPrompt"
+            gui.ResetOnSpawn = false
+            gui.IgnoreGuiInset = true
+            gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+            gui.DisplayOrder = 999999
+            gui.Parent = parentGui
+
+            local overlay = Instance.new("Frame")
+            overlay.Name = "Overlay"
+            overlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+            overlay.BackgroundTransparency = 0.35
+            overlay.BorderSizePixel = 0
+            overlay.Size = UDim2.fromScale(1, 1)
+            overlay.Parent = gui
+
+            local card = Instance.new("Frame")
+            card.Name = "Card"
+            card.AnchorPoint = Vector2.new(0.5, 0.5)
+            card.Position = UDim2.fromScale(0.5, 0.5)
+            card.Size = UDim2.fromOffset(430, 190)
+            card.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+            card.BorderSizePixel = 0
+            card.Parent = overlay
+            Instance.new("UICorner", card).CornerRadius = UDim.new(0, 10)
+
+            local stroke = Instance.new("UIStroke")
+            stroke.Color = CRIMSON
+            stroke.Thickness = 1.5
+            stroke.Transparency = 0.15
+            stroke.Parent = card
+
+            local accent = Instance.new("Frame")
+            accent.BackgroundColor3 = CRIMSON
+            accent.BorderSizePixel = 0
+            accent.Size = UDim2.new(1, 0, 0, 3)
+            accent.Parent = card
+            Instance.new("UICorner", accent).CornerRadius = UDim.new(0, 10)
+
+            local title = Instance.new("TextLabel")
+            title.BackgroundTransparency = 1
+            title.Position = UDim2.fromOffset(20, 18)
+            title.Size = UDim2.new(1, -40, 0, 28)
+            title.Font = Enum.Font.GothamBold
+            title.TextSize = 20
+            title.TextXAlignment = Enum.TextXAlignment.Left
+            title.TextColor3 = CRIMSON
+            title.Text = "Unsupported Game"
+            title.Parent = card
+
+            local body = Instance.new("TextLabel")
+            body.BackgroundTransparency = 1
+            body.Position = UDim2.fromOffset(20, 54)
+            body.Size = UDim2.new(1, -40, 0, 56)
+            body.Font = Enum.Font.Gotham
+            body.TextSize = 14
+            body.TextWrapped = true
+            body.TextXAlignment = Enum.TextXAlignment.Left
+            body.TextYAlignment = Enum.TextYAlignment.Top
+            body.TextColor3 = Color3.fromRGB(220, 220, 225)
+            body.Text = "No hub was detected for this game.\nDo you want to execute the RCFA script?"
+            body.Parent = card
+
+            local hint = Instance.new("TextLabel")
+            hint.BackgroundTransparency = 1
+            hint.Position = UDim2.fromOffset(20, 108)
+            hint.Size = UDim2.new(1, -40, 0, 18)
+            hint.Font = Enum.Font.Gotham
+            hint.TextSize = 12
+            hint.TextXAlignment = Enum.TextXAlignment.Left
+            hint.TextColor3 = Color3.fromRGB(150, 150, 155)
+            hint.Text = "If you click No, you can still run RCFA from the Games tab."
+            hint.Parent = card
+
+            local function makeBtn(text, xScale, bg, fg, strokeColor)
+                local b = Instance.new("TextButton")
+                b.AutoButtonColor = true
+                b.AnchorPoint = Vector2.new(xScale, 1)
+                b.Position = UDim2.new(xScale, xScale == 1 and -20 or 20, 1, -18)
+                b.Size = UDim2.fromOffset(120, 36)
+                b.BackgroundColor3 = bg
+                b.BorderSizePixel = 0
+                b.Font = Enum.Font.GothamBold
+                b.TextSize = 14
+                b.TextColor3 = fg
+                b.Text = text
+                b.Parent = card
+                Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+                local st = Instance.new("UIStroke")
+                st.Color = strokeColor
+                st.Thickness = 1
+                st.Transparency = 0.2
+                st.Parent = b
+                return b
+            end
+
+            local noBtn = makeBtn("No", 0, Color3.fromRGB(32, 32, 38), Color3.fromRGB(235, 235, 240), Color3.fromRGB(70, 70, 78))
+            local yesBtn = makeBtn("Execute RCFA", 1, CRIMSON, Color3.fromRGB(255, 255, 255), CRIMSON)
+            yesBtn.Size = UDim2.fromOffset(140, 36)
+
+            local done = Instance.new("BindableEvent")
+            local result = false
+            yesBtn.MouseButton1Click:Connect(function()
+                result = true
+                done:Fire()
+            end)
+            noBtn.MouseButton1Click:Connect(function()
+                result = false
+                done:Fire()
+            end)
+
+            done.Event:Wait()
+            gui:Destroy()
+            return result
+        end
+
+        local preDetected = resolveHub()
+        local wantRCFA = false
+        if not preDetected then
+            wantRCFA = showRCFAUnsupportedPrompt()
+        end
+
         local Window = Library:CreateWindow({
             Name            = SCRIPT_NAME,
             LoadingSubtitle = SCRIPT_VERSION,
@@ -625,8 +781,6 @@ Ophyn.new({
         })
 
         local SupportedGamesTab = Window:CreateTab({ Name = "Supported Games", Icon = "gamepad-2" })
-
-        local CRIMSON = Color3.fromRGB(244, 74, 94)
 
         local function isGrey(c)
             local r, g, b = c.R, c.G, c.B
@@ -1120,26 +1274,8 @@ Ophyn.new({
             return UI
         end
 
+
         env.FATALITY_OASIS = makeOasisShim()
-
-        local function resolveHub()
-            local placeId = game.PlaceId
-            if HUBS_BY_PLACE[placeId] then
-                return HUBS_BY_PLACE[placeId]
-            end
-
-            local gameId = game.GameId
-            if HUBS_BY_GAME[gameId] then
-                return HUBS_BY_GAME[gameId]
-            end
-
-            local okInfo, info = pcall(function()
-                return game:GetService("MarketplaceService"):GetProductInfo(placeId)
-            end)
-            if okInfo and info and HUBS_BY_NAME[info.Name] then
-                return HUBS_BY_NAME[info.Name]
-            end
-        end
 
         local function loadHubFile(file)
             if env.FATALITY_HUB_LOADED then
@@ -1184,7 +1320,6 @@ Ophyn.new({
         local GamesTab = Window:CreateTab({ Name = "Games", Icon = "gamepad-2" })
 
         local GameList = GamesTab:AddLeftGroupbox({ Name = "Available Games", Icon = "play" })
-        local detectedFile = resolveHub()
 
         local GAME_BUTTONS = {
             { Name = "RCFA Football", File = RCFA_FILE, Manual = true, Desc = "Manual execute (no hardcoded Place ID)" },
@@ -1337,20 +1472,22 @@ Ophyn.new({
             end,
         })
 
-        local file = resolveHub()
-        if not file then
+        local detectedFile = preDetected
+        if preDetected then
+            loadHubFile(preDetected)
+        elseif wantRCFA then
+            detectedFile = RCFA_FILE
+            loadHubFile(RCFA_FILE)
+        else
             local detail = "placeId=" .. tostring(game.PlaceId) .. " gameId=" .. tostring(game.GameId)
             Library:Notify({
                 Title    = SCRIPT_NAME,
-                Content  = "No hub for this game (" .. detail .. ")",
+                Content  = "No hub for this game (" .. detail .. "). RCFA can be executed manually from Games tab.",
                 Type     = "Warning",
                 Duration = 5,
             })
             warn("[FATALITY] No hub for this game - " .. detail)
-            return
         end
-
-        loadHubFile(file)
 
         Window:LoadAutoload()
 
