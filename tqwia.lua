@@ -147,6 +147,7 @@ end
 local SCRIPT_NAME    = "Fatality"
 local SCRIPT_VERSION = "v1.0"
 local LOGO_ID        = "rbxassetid://111703486778396"
+local RCFA_FILE      = "zbvmt_rcfafootball.enc"
 
 local g = (type(getgenv) == "function" and getgenv()) or _G
 local ROOT = g.FATALITY_ROOT or "https://raw.githubusercontent.com/Hilothere/iamthegoatarbs/main/"
@@ -225,6 +226,7 @@ local HUBS_BY_PLACE = {
     [10449761463]     = "acxho_tsb.enc",
     [18668065416] = "ruqdt_bluelockrivals.enc",
     [292628125]       = "dance_emotes.enc",
+    [124373351654768] = "jdsap_aptestingplace.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -364,6 +366,9 @@ local HUBS_BY_NAME = {
     ["🚲 Keystone"] = "dance_emotes.enc",
     ["Keystone"] = "dance_emotes.enc",
     ["Keystone Middle School"] = "dance_emotes.enc",
+    ["AP's Testing Place"] = "jdsap_aptestingplace.enc",
+    ["[Experimental] AP's Testing Place"] = "jdsap_aptestingplace.enc",
+    ["Tsubaki Line"] = "jdsap_aptestingplace.enc",
 
 }
 
@@ -1182,6 +1187,8 @@ Ophyn.new({
         local detectedFile = resolveHub()
 
         local GAME_BUTTONS = {
+            { Name = "RCFA Football", File = RCFA_FILE, Manual = true, Desc = "Manual execute (no hardcoded Place ID)" },
+            { Name = "[Experimental] AP's Testing Place", File = "jdsap_aptestingplace.enc", Place = 124373351654768 },
             { Name = "A Long Flight [BIOMES]", File = "qvmkx_longflight.enc", Place = 129631837832236 },
             { Name = "Build A Boat For Treasure", File = "zjrnt_buildaboat.enc", Place = 537413528 },
             { Name = "RoChess!", File = "pwbhd_chess.enc", Place = 130878180532794 },
@@ -1267,14 +1274,16 @@ Ophyn.new({
                 Content = "Tap a game to teleport there. Rejoin this hub after the teleport to load that game's hub automatically.",
             })
             for _, entry in ipairs(GAME_BUTTONS) do
-                SupportedGamesTab:Button({
-                    Title    = entry.Name,
-                    Desc     = "Place ID " .. tostring(entry.Place),
-                    Icon     = "gamepad-2",
-                    Callback = function()
-                        joinGameEntry(entry)
-                    end
-                })
+                if entry.Place then
+                    SupportedGamesTab:Button({
+                        Title    = entry.Name,
+                        Desc     = "Place ID " .. tostring(entry.Place),
+                        Icon     = "gamepad-2",
+                        Callback = function()
+                            joinGameEntry(entry)
+                        end
+                    })
+                end
             end
         end
 
@@ -1283,8 +1292,21 @@ Ophyn.new({
             local isActive = detectedFile == thisFile
             GameList:CreateButton({
                 Name = (isActive and "[ACTIVE] " or "") .. entry.Name,
-                Icon = "rbxthumb://type=GameIcon&id=" .. tostring(entry.Place) .. "&w=512&h=512",
+                Icon = entry.Place and ("rbxthumb://type=GameIcon&id=" .. tostring(entry.Place) .. "&w=512&h=512") or "gamepad-2",
                 Callback = function()
+                    if entry.Manual then
+                        local okLoad = loadHubFile(thisFile)
+                        if okLoad then
+                            detectedFile = thisFile
+                            Library:Notify({
+                                Title = SCRIPT_NAME,
+                                Content = entry.Name .. " executed.",
+                                Type = "Success",
+                                Duration = 3,
+                            })
+                        end
+                        return
+                    end
                     if not isActive and resolveHub() ~= thisFile then
                         Library:Notify({
                             Title    = SCRIPT_NAME,
