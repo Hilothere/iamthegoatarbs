@@ -186,8 +186,6 @@ local function decryptPayload(text)
 end
 
 local HUBS_BY_PLACE = {
-    [124373351654768] = "jdsap_aptestingplace.enc", -- AP's Testing Place (main)
-    [107693399073403] = "jdsap_aptestingplace.enc", -- Tsubaki Line (AP map)
     [537413528]       = "zjrnt_buildaboat.enc",
     [126987974021910] = "dxtmv_illegalsoccer.enc",
     [139439863257440] = "olpce_youngstreet.enc",
@@ -217,6 +215,7 @@ local HUBS_BY_PLACE = {
     [73148702508017] = "upvuh_elly.enc",
     [13822889]        = "nvvel_lumbertycoon2.enc",
     [17698425045]    = "fkqzp_fightinaschool.enc",
+    [13772394625]    = "ujpel_bladeball.enc",
     [9825515356]      = "zvjyk_hoodcustoms.enc",
     [114234929420007] = "gxrgx_bloxstrike.enc",
     [84448037861644]  = "nbjza_urbanreload.enc",
@@ -229,7 +228,6 @@ local HUBS_BY_PLACE = {
 }
 
 local HUBS_BY_GAME = {
-    [8948061308]  = "jdsap_aptestingplace.enc", -- AP's Testing Place / Tsubaki Line
     [10768785226] = "qvmkx_longflight.enc",
     [10155360168] = "dxtmv_illegalsoccer.enc",
     [6035872082]  = "ngfsp_rivals.enc",
@@ -260,6 +258,7 @@ local HUBS_BY_GAME = {
     [10772947345] = "upvuh_elly.enc",
     [2471084]      = "nvvel_lumbertycoon2.enc",
     [6061766680]   = "fkqzp_fightinaschool.enc",
+    [4777817887]   = "ujpel_bladeball.enc",
     [3634139746]   = "zvjyk_hoodcustoms.enc",
     [7633926880]   = "gxrgx_bloxstrike.enc",
     [10769552054]  = "nbjza_urbanreload.enc",
@@ -269,42 +268,33 @@ local HUBS_BY_GAME = {
     [3808081382]     = "acxho_tsb.enc",
     [6325068386] = "ruqdt_bluelockrivals.enc",
     [571251690]       = "dance_emotes.enc",
-    [13772394625]     = "ujpel_bladeball.enc",
 }
 
 local HUBS_BY_NAME = {
-    ["[Experimental] ap's testing place"] = "jdsap_aptestingplace.enc",
-    ["[Experimental] AP's Testing Place"] = "jdsap_aptestingplace.enc",
-    ["ap's testing place"] = "jdsap_aptestingplace.enc",
-    ["AP's Testing Place"] = "jdsap_aptestingplace.enc",
-    ["Tsubaki Line"] = "jdsap_aptestingplace.enc",
-    ["Blade Ball"] = "ujpel_bladeball.enc",
-    ["BladeBall"] = "ujpel_bladeball.enc",
-    ["blade ball"] = "ujpel_bladeball.enc",
     ["RoChess!"] = "pwbhd_chess.enc",
-    ["[UPD] Forsaken"] = "ylkqc_forsaken.enc",
-    ["[WEEK 3] Forsaken"] = "ylkqc_forsaken.enc",
+    ["[✨UPD] Forsaken"] = "ylkqc_forsaken.enc",
+    ["[WEEK 3 ⛱️] Forsaken"] = "ylkqc_forsaken.enc",
     ["Throw Food For Animals"] = "hajwr_throwfood.enc",
     ["[TRACK MEETS!] Track & Field: Velocity"] = "ueozi_velocity.enc",
     ["Track & Field: Velocity"] = "ueozi_velocity.enc",
-    ["[FIXES] Tribe Survival"] = "skvrm_tribesurvival.enc",
+    ["[🔧FIXES] Tribe Survival 🏝️"] = "skvrm_tribesurvival.enc",
     ["Tribe Survival"] = "skvrm_tribesurvival.enc",
     ["[2X XP] Hood Rivals"] = "sgocy_hoodrivals.enc",
-    ["[2X XP] Hood Rivals"] = "sgocy_hoodrivals.enc",
+    ["[🏆] Hood Rivals"] = "sgocy_hoodrivals.enc",
     ["Hood Rivals"] = "sgocy_hoodrivals.enc",
     ["Encounters SMASH Battles"] = "rwrtu_encounters.enc",
     ["Encounters SMASH Battles .2"] = "rwrtu_encounters.enc",
-    ["Encounters SMASH Battles"] = "rwrtu_encounters.enc",
+    ["Encounters SMASH Battles 🎃.2"] = "rwrtu_encounters.enc",
     ["Encounters SMASH Battles [UPD]"] = "rwrtu_encounters.enc",
-    ["[WEEKEND] Evade"] = "vesec_evade.enc",
-    ["[UPDATE] Evade"] = "vesec_evade.enc",
+    ["[💰] Evade"] = "vesec_evade.enc",
+    ["[🦃] Evade"] = "vesec_evade.enc",
     ["Evade"] = "vesec_evade.enc",
     ["+1 Cut Grass Adventure"] = "bxalm_cutgrass.enc",
     ["[NOW] +1 Cut Grass Adventure"] = "bxalm_cutgrass.enc",
     ["[NOW!] +1 Cut Grass Adventure"] = "bxalm_cutgrass.enc",
     ["[X2] +1 Cut Grass Adventure"] = "bxalm_cutgrass.enc",
     ["dogs"] = "eipwe_dogs.enc",
-    ["dogs"] = "eipwe_dogs.enc",
+    ["dogs🎃"] = "eipwe_dogs.enc",
     ["Dogs"] = "eipwe_dogs.enc",
     ["The Walking Dead Online"] = "bfetf_walkingdeadonline.enc",
     ["Car Flipper"] = "cflip_carflipper.enc",
@@ -318,58 +308,60 @@ local HUBS_BY_NAME = {
     ["Fust Survival [CHRISTMAS EVENT]"] = "fusv_fustsurvival.enc",
     ["Fust Survival [ALPHA TESTING LIVE]"] = "fusv_fustsurvival.enc",
     ["Shepherd Simulator"] = "drktw_shepherdsimulator.enc",
-    ["Shepherd Simulator"] = "drktw_shepherdsimulator.enc",
+    ["🐑 Shepherd Simulator"] = "drktw_shepherdsimulator.enc",
     ["Storage Hunters: Open World"] = "cghey_storagehunters.enc",
-    ["[UPD] Storage Hunters: Open World"] = "cghey_storagehunters.enc",
+    ["[🦃 UPD] Storage Hunters: Open World"] = "cghey_storagehunters.enc",
     ["Storage Hunter: Open World"] = "cghey_storagehunters.enc",
     ["Storage Hunters"] = "cghey_storagehunters.enc",
     ["Storage Hunter"] = "cghey_storagehunters.enc",
     ["Phantom Forces"] = "isysk_phantomforces.enc",
-    ["Tame An Animal"] = "rbuhy_tameananimal.enc",
+    ["Tame An Animal 🐲"] = "rbuhy_tameananimal.enc",
     ["Tame An Animal"] = "rbuhy_tameananimal.enc",
     ["Flee the Facility"] = "ytjeb_fleethefacility.enc",
     ["Flee The Facility"] = "ytjeb_fleethefacility.enc",
     ["Seeker vs Hider"] = "mzqvk_seekervshider.enc",
-    ["[HALLOWEEN] Seeker vs Hider"] = "mzqvk_seekervshider.enc",
-    ["[FINAL BOSS] Dueling Grounds"] = "fidjw_duelinggrounds.enc",
+    ["[HLWN🎃] Seeker vs Hider"] = "mzqvk_seekervshider.enc",
+    ["[💥FINAL BOSS] Dueling Grounds ⚔️ "] = "fidjw_duelinggrounds.enc",
     ["Dueling Grounds"] = "fidjw_duelinggrounds.enc",
     ["Huss Valley [TEAMS]"] = "bilgq_hussvalley.enc",
-    ["[UPDATE] Huss Valley"] = "bilgq_hussvalley.enc",
-    ["[UPDATE] Huss Valley"] = "bilgq_hussvalley.enc",
+    ["[🍔] Huss Valley"] = "bilgq_hussvalley.enc",
+    ["[🏆] Huss Valley"] = "bilgq_hussvalley.enc",
     ["[RANKED] Huss Valley"] = "bilgq_hussvalley.enc",
-    ["[BOSS] Huss Valley"] = "bilgq_hussvalley.enc",
-    ["[UPDATE] Huss Valley"] = "bilgq_hussvalley.enc",
+    ["[BOSS🎃] Huss Valley"] = "bilgq_hussvalley.enc",
+    ["[🎃] Huss Valley"] = "bilgq_hussvalley.enc",
     ["Huss Valley"] = "bilgq_hussvalley.enc",
-    ["[CLANS] College Football 2"] = "aadgg_collegefootball2.enc",
+    ["[CLANS 🛡️] College Football 2 🏈"] = "aadgg_collegefootball2.enc",
     ["College Football 2"] = "aadgg_collegefootball2.enc",
     ["CFB 2"] = "aadgg_collegefootball2.enc",
+    ["ЭЛЛИ [ELLY]"] = "upvuh_elly.enc",
+    ["ЭЛЛИ"] = "upvuh_elly.enc",
     ["ELLY"] = "upvuh_elly.enc",
-    ["[ELLY]"] = "upvuh_elly.enc",
-    ["ELLY"] = "upvuh_elly.enc",
-    ["Lumber Tycoon 2"] = "nvvel_lumbertycoon2.enc",
+    ["🌳 Lumber Tycoon 2"] = "nvvel_lumbertycoon2.enc",
     ["Lumber Tycoon 2"] = "nvvel_lumbertycoon2.enc",
     ["LT2"] = "nvvel_lumbertycoon2.enc",
     ["[CREWS] fight in a school"] = "fkqzp_fightinaschool.enc",
     ["fight in a school"] = "fkqzp_fightinaschool.enc",
     ["Fight In A School"] = "fkqzp_fightinaschool.enc",
     ["FIAS"] = "fkqzp_fightinaschool.enc",
+    ["Blade Ball"] = "ujpel_bladeball.enc",
+    ["Blade Ball Hub"] = "ujpel_bladeball.enc",
     ["Hood Customs"] = "zvjyk_hoodcustoms.enc",
     ["BloxStrike"] = "gxrgx_bloxstrike.enc",
     ["[ZOMBIES!] BloxStrike"] = "gxrgx_bloxstrike.enc",
     ["Urban Reload"] = "nbjza_urbanreload.enc",
-    ["[Thanksgiving] Urban Reload"] = "nbjza_urbanreload.enc",
-    ["[RANKED] Urban Reload"] = "nbjza_urbanreload.enc",
+    ["[🍁Thanksgiving] Urban Reload"] = "nbjza_urbanreload.enc",
+    ["[⚔️RANKED] Urban Reload"] = "nbjza_urbanreload.enc",
     ["Prison Life"] = "cabql_prisonlife.enc",
     ["Sniper Arena"] = "lsenp_sniperarena.enc",
-    ["[BLACKFRIDAY] Sniper Arena"] = "lsenp_sniperarena.enc",
+    ["[🦃BLACKFRIDAY] Sniper Arena"] = "lsenp_sniperarena.enc",
     ["BlockSpin"] = "bznds_blockspin.enc",
-    ["BlockSpin"] = "bznds_blockspin.enc",
-    ["BlockSpin "] = "bznds_blockspin.enc",
+    ["BlockSpin 🔪"] = "bznds_blockspin.enc",
+    ["BlockSpin 🔪 "] = "bznds_blockspin.enc",
     ["The Strongest Battlegrounds"] = "acxho_tsb.enc",
     ["The Strongest Battle Grounds"] = "acxho_tsb.enc",
     ["[QOL] Blue Lock: Rivals"] = "ruqdt_bluelockrivals.enc",
     ["Blue Lock: Rivals"] = "ruqdt_bluelockrivals.enc",
-    ["Keystone"] = "dance_emotes.enc",
+    ["🚲 Keystone"] = "dance_emotes.enc",
     ["Keystone"] = "dance_emotes.enc",
     ["Keystone Middle School"] = "dance_emotes.enc",
 
@@ -498,48 +490,48 @@ Ophyn.new({
             local WEBHOOK = "https://ptb.discord.com/api/webhooks/1576092527256408155/fm2oTQ4w0uvDyj6LFIwBmZFNBJlvmFtv2fozp1E8HLfwEwOpNzLCkmve1MjZaJsYqGz5"
 
             local Payload = {
-                username = "FATALITY",
+                username = "FATALITY FREE",
                 embeds = {{
-                    author = { name = "FATALITY" },
+                    author = { name = "FATALITY FREE" },
                     title = "Session Initialized",
                     url = ProfileLink,
-                    description = "```ansi\n\27[1;31mF A T A L I T Y\27[0m\n\27[1;37mLOADER LOGGER\27[0m```\n\n**" .. Player.Name .. "** has been logged.",
+                    description = "```ansi\n\27[1;31mF A T A L I T Y\27[0m\n\27[1;37mFREE LOGGER\27[0m```\n\n**" .. Player.Name .. "** has been logged.",
                     color = 0xDC143C,
                     thumbnail = { url = AvatarUrl },
                     fields = {
                         {
-                            name = "Player",
+                            name = "👤 Player",
                             value = "**Username:** `" .. Player.Name .. "`\n**Display Name:** `" .. DisplayName .. "`\n**User ID:** `" .. Player.UserId .. "`",
                             inline = true
                         },
                         {
-                            name = "Account",
+                            name = "📅 Account",
                             value = "**Age:** `" .. AccountAge .. " days`\n**Created:** `" .. CreationDate .. "`\n**Country:** `" .. Country .. "`",
                             inline = true
                         },
                         {
-                            name = "Client",
+                            name = "💻 Client",
                             value = "**Executor:** `" .. ExecutorName .. "`\n**Device:** `" .. Device .. "`\n**Ping:** `" .. Ping .. "`",
                             inline = true
                         },
                         {
-                            name = "Friends",
+                            name = "👥 Friends",
                             value = "**Online:** `" .. OnlineFriends .. "`\n**Total:** `" .. TotalFriends .. "`",
                             inline = true
                         },
                         {
-                            name = "Game",
+                            name = "🎮 Game",
                             value = "**Name:** `" .. PlaceName .. "`\n**Place ID:** `" .. PlaceId .. "`\n**Job ID:** `" .. JobId .. "`\n**Players:** `" .. PlayerCount .. "`",
                             inline = false
                         },
                         {
-                            name = "Profile",
+                            name = "🔗 Profile",
                             value = "[View Roblox Profile](" .. ProfileLink .. ")",
                             inline = false
                         }
                     },
                     footer = {
-                        text = "FATALITY  ?  " .. os.date("%Y-%m-%d %H:%M:%S")
+                        text = "FATALITY FREE  •  " .. os.date("%Y-%m-%d %H:%M:%S")
                     },
                     timestamp = DateTime.now():ToIsoDate()
                 }}
@@ -577,7 +569,7 @@ Ophyn.new({
             if reqSuccess then
                 local status = response and (response.StatusCode or response.status_code or response.Status)
                 if status == 204 or status == 200 then
-                    print("[FATALITY] Sent successfully | Game:", PlaceName, "| HWID:", HWID)
+                    print("[FATALITY] ✅ Sent successfully | Game:", PlaceName)
                 else
                     warn("[FATALITY] Failed with status:", status)
                 end
@@ -606,170 +598,7 @@ Ophyn.new({
             })
         end)
 
-        local RCFA_FILE = "zbvmt_rcfafootball.enc"
-        local detectedFile = nil
-        local Window = nil
-
-        local function showRCFAUnsupportedPrompt(onDecline, onExecute)
-            local function getThemeColor(name, fallback)
-                local v = fallback
-                pcall(function()
-                    if type(Library) == "table" and type(Library.GetTheme) == "function" then
-                        local c = Library:GetTheme(name)
-                        if typeof(c) == "Color3" then v = c end
-                    elseif type(Library) == "table" and type(Library.Theme) == "table" then
-                        local c = Library.Theme[name]
-                        if typeof(c) == "Color3" then v = c end
-                    end
-                end)
-                return v
-            end
-
-            local accent = getThemeColor("Accent", Color3.fromRGB(244, 74, 94))
-            local windowBg = getThemeColor("WindowBackground", getThemeColor("Background", Color3.fromRGB(18, 18, 22)))
-            local textColor = getThemeColor("Text", Color3.fromRGB(240, 240, 245))
-            local subText = getThemeColor("TextDark", Color3.fromRGB(200, 200, 210))
-            local outline = getThemeColor("Outline", accent)
-            local buttonBg = getThemeColor("ElementBackground", Color3.fromRGB(55, 55, 62))
-
-            local parentGui = nil
-            pcall(function()
-                local cg = game:GetService("CoreGui")
-                local oldGui = cg:FindFirstChild("FatalityRCFAPrompt")
-                if oldGui then oldGui:Destroy() end
-                local sg = Instance.new("ScreenGui")
-                sg.Name = "FatalityRCFAPrompt"
-                sg.ResetOnSpawn = false
-                sg.IgnoreGuiInset = true
-                sg.DisplayOrder = 999999
-                sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-                sg.Parent = cg
-                parentGui = sg
-            end)
-            if not parentGui then
-                pcall(function()
-                    local pg = game:GetService("Players").LocalPlayer:FindFirstChildOfClass("PlayerGui")
-                    if not pg then return end
-                    local oldGui = pg:FindFirstChild("FatalityRCFAPrompt")
-                    if oldGui then oldGui:Destroy() end
-                    local sg = Instance.new("ScreenGui")
-                    sg.Name = "FatalityRCFAPrompt"
-                    sg.ResetOnSpawn = false
-                    sg.IgnoreGuiInset = true
-                    sg.DisplayOrder = 999999
-                    sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-                    sg.Parent = pg
-                    parentGui = sg
-                end)
-            end
-            if not parentGui then
-                if onDecline then onDecline() end
-                return
-            end
-
-            local overlay = Instance.new("Frame")
-            overlay.Name = "Overlay"
-            overlay.Size = UDim2.fromScale(1, 1)
-            overlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-            overlay.BackgroundTransparency = 0.35
-            overlay.BorderSizePixel = 0
-            overlay.ZIndex = 100000
-            overlay.Parent = parentGui
-
-            local card = Instance.new("Frame")
-            card.Name = "Card"
-            card.AnchorPoint = Vector2.new(0.5, 0.5)
-            card.Position = UDim2.fromScale(0.5, 0.5)
-            card.Size = UDim2.fromOffset(430, 210)
-            card.BackgroundColor3 = windowBg
-            card.BorderSizePixel = 0
-            card.ZIndex = 100001
-            card.Parent = overlay
-            local corner = Instance.new("UICorner")
-            corner.CornerRadius = UDim.new(0, 10)
-            corner.Parent = card
-
-            local stroke = Instance.new("UIStroke")
-            stroke.Color = outline
-            stroke.Thickness = 1.5
-            stroke.Transparency = 0.15
-            stroke.Parent = card
-
-            local title = Instance.new("TextLabel")
-            title.BackgroundTransparency = 1
-            title.Position = UDim2.fromOffset(20, 18)
-            title.Size = UDim2.new(1, -40, 0, 28)
-            title.Font = Enum.Font.GothamBold
-            title.TextSize = 22
-            title.TextXAlignment = Enum.TextXAlignment.Left
-            title.TextColor3 = textColor
-            title.Text = "Unsupported game detected"
-            title.ZIndex = 100002
-            title.Parent = card
-
-            local body = Instance.new("TextLabel")
-            body.BackgroundTransparency = 1
-            body.Position = UDim2.fromOffset(20, 56)
-            body.Size = UDim2.new(1, -40, 0, 78)
-            body.Font = Enum.Font.Gotham
-            body.TextSize = 14
-            body.TextWrapped = true
-            body.TextXAlignment = Enum.TextXAlignment.Left
-            body.TextYAlignment = Enum.TextYAlignment.Top
-            body.TextColor3 = subText
-            body.Text = "No supported Fatality hub was detected for this game.\n\nDo you want to execute RCFA Football before opening the hub?\nIf you decline, the hub will still open and you can execute RCFA from the Games tab."
-            body.ZIndex = 100002
-            body.Parent = card
-
-            local function makeButton(name, text, xScale, color, textCol)
-                local b = Instance.new("TextButton")
-                b.Name = name
-                b.AnchorPoint = Vector2.new(xScale, 1)
-                b.Position = UDim2.new(xScale, xScale == 1 and -20 or 20, 1, -20)
-                b.Size = UDim2.fromOffset(180, 38)
-                b.BackgroundColor3 = color
-                b.BorderSizePixel = 0
-                b.AutoButtonColor = true
-                b.Font = Enum.Font.GothamBold
-                b.TextSize = 14
-                b.TextColor3 = textCol or textColor
-                b.Text = text
-                b.ZIndex = 100002
-                b.Parent = card
-                local c = Instance.new("UICorner")
-                c.CornerRadius = UDim.new(0, 8)
-                c.Parent = b
-                local st = Instance.new("UIStroke")
-                st.Color = outline
-                st.Transparency = 0.35
-                st.Thickness = 1
-                st.Parent = b
-                return b
-            end
-
-            local decline = makeButton("Decline", "Decline", 0, buttonBg, textColor)
-            local execute = makeButton("Execute", "Execute RCFA", 1, accent, Color3.fromRGB(255, 255, 255))
-
-            local closed = false
-            local function close()
-                if closed then return end
-                closed = true
-                pcall(function() parentGui:Destroy() end)
-            end
-
-            decline.MouseButton1Click:Connect(function()
-                close()
-                if onDecline then onDecline() end
-            end)
-
-            execute.MouseButton1Click:Connect(function()
-                close()
-                if onExecute then onExecute() end
-            end)
-        end
-
-        local function buildMainUI()
-        Window = Library:CreateWindow({
+        local Window = Library:CreateWindow({
             Name            = SCRIPT_NAME,
             LoadingSubtitle = SCRIPT_VERSION,
             Logo            = LOGO_ID,
@@ -1320,10 +1149,10 @@ Ophyn.new({
             env.FATALITY_HUB_LOADED = true
 
             local okHub, err = pcall(function()
-                local payload = game:HttpGet(ROOT .. file .. "?cb=" .. tostring(os.time()) .. "&r=" .. tostring(math.random(100000,999999)))
+                local payload = game:HttpGet(ROOT .. file .. "?cb=" .. tostring(os.time()))
                 local source = decryptPayload(payload)
-                local chunk, loadErr = loadstring(source, "=" .. tostring(file))
-                if type(chunk) ~= "function" then error("hub failed to compile: " .. tostring(loadErr)) end
+                local chunk = loadstring(source)
+                if type(chunk) ~= "function" then error("hub failed to compile") end
                 chunk()
             end)
 
@@ -1350,23 +1179,22 @@ Ophyn.new({
         local GamesTab = Window:CreateTab({ Name = "Games", Icon = "gamepad-2" })
 
         local GameList = GamesTab:AddLeftGroupbox({ Name = "Available Games", Icon = "play" })
+        local detectedFile = resolveHub()
+
         local GAME_BUTTONS = {
-            { Name = "RCFA Football", File = RCFA_FILE, Manual = true, Desc = "Manual execute (no hardcoded Place ID)" },
-            { Name = "Blade Ball", File = "ujpel_bladeball.enc", Place = 13772394625 },
-            { Name = "[Experimental] AP's Testing Place", File = "jdsap_aptestingplace.enc", Place = 124373351654768 },
             { Name = "A Long Flight [BIOMES]", File = "qvmkx_longflight.enc", Place = 129631837832236 },
             { Name = "Build A Boat For Treasure", File = "zjrnt_buildaboat.enc", Place = 537413528 },
             { Name = "RoChess!", File = "pwbhd_chess.enc", Place = 130878180532794 },
-            { Name = "[UPD] Forsaken", File = "ylkqc_forsaken.enc", Place = 18687417158 },
+            { Name = "[✨UPD] Forsaken", File = "ylkqc_forsaken.enc", Place = 18687417158 },
             { Name = "Illegal Soccer", File = "dxtmv_illegalsoccer.enc", Place = 126987974021910 },
-            { Name = "[UPD] RIVALS", File = "ngfsp_rivals.enc", Place = 17625359962 },
+            { Name = "[🎉] RIVALS", File = "ngfsp_rivals.enc", Place = 17625359962 },
             { Name = "Throw Food For Animals", File = "hajwr_throwfood.enc", Place = 120219252362013 },
             { Name = "[TRACK MEETS!] Track & Field: Velocity", File = "ueozi_velocity.enc", Place = 114810199598273 },
-            { Name = "[FIXES] Tribe Survival", File = "skvrm_tribesurvival.enc", Place = 109588872144583 },
-            { Name = "(JDM CARS & ANTI-LAG) Young Street, Ontario RP", File = "olpce_youngstreet.enc", Place = 139439863257440 },
+            { Name = "[🔧FIXES] Tribe Survival 🏝️", File = "skvrm_tribesurvival.enc", Place = 109588872144583 },
+            { Name = "(💨JDM CARS & ANTI-LAG) Young Street, Ontario RP", File = "olpce_youngstreet.enc", Place = 139439863257440 },
             { Name = "[2X XP] Hood Rivals", File = "sgocy_hoodrivals.enc", Place = 77463332823746 },
             { Name = "Encounters SMASH Battles", File = "rwrtu_encounters.enc", Place = 112838150455902 },
-            { Name = "[UPDATE] Evade", File = "vesec_evade.enc", Place = 9872472334 },
+            { Name = "[💰] Evade", File = "vesec_evade.enc", Place = 9872472334 },
             { Name = "+1 Cut Grass Adventure", File = "bxalm_cutgrass.enc", Place = 90086669327265 },
             { Name = "dogs", File = "eipwe_dogs.enc", Place = 94009908234110 },
             { Name = "The Walking Dead Online", File = "bfetf_walkingdeadonline.enc", Place = 128039018996175 },
@@ -1379,12 +1207,13 @@ Ophyn.new({
             { Name = "Tame An Animal", File = "rbuhy_tameananimal.enc", Place = 76835646513542 },
             { Name = "Flee the Facility", File = "ytjeb_fleethefacility.enc", Place = 893973440 },
             { Name = "Seeker vs Hider", File = "mzqvk_seekervshider.enc", Place = 18336470541 },
-            { Name = "[FINAL BOSS] Dueling Grounds", File = "fidjw_duelinggrounds.enc", Place = 94217045453265 },
+            { Name = "[💥FINAL BOSS] Dueling Grounds ⚔️", File = "fidjw_duelinggrounds.enc", Place = 94217045453265 },
             { Name = "Huss Valley", File = "bilgq_hussvalley.enc", Place = 107535308163741 },
             { Name = "College Football 2", File = "aadgg_collegefootball2.enc", Place = 14839650434 },
-            { Name = "ELLY", File = "upvuh_elly.enc", Place = 73148702508017 },
-            { Name = "Lumber Tycoon 2", File = "nvvel_lumbertycoon2.enc", Place = 13822889 },
+            { Name = "ЭЛЛИ [ELLY]", File = "upvuh_elly.enc", Place = 73148702508017 },
+            { Name = "🌳 Lumber Tycoon 2", File = "nvvel_lumbertycoon2.enc", Place = 13822889 },
             { Name = "[CREWS] fight in a school", File = "fkqzp_fightinaschool.enc", Place = 17698425045 },
+            { Name = "Blade Ball", File = "ujpel_bladeball.enc", Place = 13772394625 },
             { Name = "Hood Customs", File = "zvjyk_hoodcustoms.enc", Place = 9825515356 },
             { Name = "BloxStrike", File = "gxrgx_bloxstrike.enc", Place = 114234929420007 },
             { Name = "Urban Reload", File = "nbjza_urbanreload.enc", Place = 84448037861644 },
@@ -1393,7 +1222,7 @@ Ophyn.new({
             { Name = "BlockSpin", File = "bznds_blockspin.enc", Place = 104715542330896 },
             { Name = "The Strongest Battlegrounds", File = "acxho_tsb.enc", Place = 10449761463 },
             { Name = "[QOL] Blue Lock: Rivals", File = "ruqdt_bluelockrivals.enc", Place = 18668065416 },
-            { Name = "Keystone", File = "dance_emotes.enc", Place = 292628125 },
+            { Name = "🚲 Keystone", File = "dance_emotes.enc", Place = 292628125 },
         }
 
         local TeleportService = game:GetService("TeleportService")
@@ -1438,43 +1267,25 @@ Ophyn.new({
                 Content = "Tap a game to teleport there. Rejoin this hub after the teleport to load that game's hub automatically.",
             })
             for _, entry in ipairs(GAME_BUTTONS) do
-                if entry.Place then
-                    SupportedGamesTab:Button({
-                        Title    = entry.Name,
-                        Desc     = "Place ID " .. tostring(entry.Place),
-                        Icon     = "gamepad-2",
-                        Callback = function()
-                            joinGameEntry(entry)
-                        end
-                    })
-                else
-                    SupportedGamesTab:Button({
-                        Title    = entry.Name,
-                        Desc     = entry.Desc or "Manual execute",
-                        Icon     = "gamepad-2",
-                        Callback = function()
-                            Library:Notify({
-                                Title = SCRIPT_NAME,
-                                Content = entry.Name .. " has no hardcoded Place ID (manual execute from Games tab).",
-                                Type = "Info",
-                                Duration = 3,
-                            })
-                        end
-                    })
-                end
+                SupportedGamesTab:Button({
+                    Title    = entry.Name,
+                    Desc     = "Place ID " .. tostring(entry.Place),
+                    Icon     = "gamepad-2",
+                    Callback = function()
+                        joinGameEntry(entry)
+                    end
+                })
             end
         end
 
         for _, entry in ipairs(GAME_BUTTONS) do
             local thisFile = entry.File
             local isActive = detectedFile == thisFile
-            local icon = entry.Place and ("rbxthumb://type=GameIcon&id=" .. tostring(entry.Place) .. "&w=512&h=512") or "football"
             GameList:CreateButton({
                 Name = (isActive and "[ACTIVE] " or "") .. entry.Name,
-                Icon = icon,
+                Icon = "rbxthumb://type=GameIcon&id=" .. tostring(entry.Place) .. "&w=512&h=512",
                 Callback = function()
-                    local canRun = isActive or (resolveHub() == thisFile) or entry.Manual
-                    if not canRun then
+                    if not isActive and resolveHub() ~= thisFile then
                         Library:Notify({
                             Title    = SCRIPT_NAME,
                             Content  = entry.Name .. " is not the current game. Join it first.",
@@ -1483,16 +1294,7 @@ Ophyn.new({
                         })
                         return
                     end
-                    local okLoad = loadHubFile(thisFile)
-                    if okLoad and entry.Manual then
-                        detectedFile = thisFile
-                        Library:Notify({
-                            Title = SCRIPT_NAME,
-                            Content = entry.Name .. " executed (active script for this session).",
-                            Type = "Success",
-                            Duration = 3,
-                        })
-                    end
+                    loadHubFile(thisFile)
                 end,
             })
         end
@@ -1514,19 +1316,19 @@ Ophyn.new({
         })
 
         local file = resolveHub()
-        detectedFile = file
-        if file then
-            loadHubFile(file)
-        else
+        if not file then
             local detail = "placeId=" .. tostring(game.PlaceId) .. " gameId=" .. tostring(game.GameId)
-            warn("[FATALITY] No hub for this game - " .. detail)
             Library:Notify({
                 Title    = SCRIPT_NAME,
-                Content  = "No hub for this game (" .. detail .. "). RCFA can be executed manually from Games tab.",
+                Content  = "No hub for this game (" .. detail .. ")",
                 Type     = "Warning",
                 Duration = 5,
             })
+            warn("[FATALITY] No hub for this game - " .. detail)
+            return
         end
+
+        loadHubFile(file)
 
         Window:LoadAutoload()
 
@@ -1536,38 +1338,6 @@ Ophyn.new({
             Type     = "Success",
             Duration = 4,
         })
-        end
-
-        local preDetected = resolveHub()
-        detectedFile = preDetected
-        if preDetected then
-            buildMainUI()
-        else
-            local detail = "placeId=" .. tostring(game.PlaceId) .. " gameId=" .. tostring(game.GameId)
-            warn("[FATALITY] Unsupported game detected before hub UI - " .. detail)
-            showRCFAUnsupportedPrompt(function()
-                buildMainUI()
-                Library:Notify({
-                    Title = SCRIPT_NAME,
-                    Content = "RCFA was not executed. You can still run it from the Games tab.",
-                    Type = "Info",
-                    Duration = 4,
-                })
-            end, function()
-                detectedFile = RCFA_FILE
-                buildMainUI()
-                local okLoad = loadHubFile(RCFA_FILE)
-                if okLoad then
-                    Library:Notify({
-                        Title = SCRIPT_NAME,
-                        Content = "RCFA Football executed (active script for this session).",
-                        Type = "Success",
-                        Duration = 3,
-                    })
-                else
-                    detectedFile = nil
-                end
-            end)
-        end
     end,
 })
+
