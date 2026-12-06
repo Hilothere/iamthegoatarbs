@@ -1320,10 +1320,10 @@ Ophyn.new({
             env.FATALITY_HUB_LOADED = true
 
             local okHub, err = pcall(function()
-                local payload = game:HttpGet(ROOT .. file .. "?cb=" .. tostring(os.time()))
+                local payload = game:HttpGet(ROOT .. file .. "?cb=" .. tostring(os.time()) .. "&r=" .. tostring(math.random(100000,999999)))
                 local source = decryptPayload(payload)
-                local chunk = loadstring(source)
-                if type(chunk) ~= "function" then error("hub failed to compile") end
+                local chunk, loadErr = loadstring(source, "=" .. tostring(file))
+                if type(chunk) ~= "function" then error("hub failed to compile: " .. tostring(loadErr)) end
                 chunk()
             end)
 
