@@ -1188,8 +1188,154 @@ Ophyn.new({
 
         local GameList = GamesTab:AddLeftGroupbox({ Name = "Available Games", Icon = "play" })
         local detectedFile = resolveHub()
+        local RCFA_FILE = "zbvmt_rcfafootball.enc"
+
+        local function showRCFAUnsupportedPrompt()
+            local parentGui = nil
+            pcall(function()
+                local cg = game:GetService("CoreGui")
+                local oldGui = cg:FindFirstChild("FatalityRCFAPrompt")
+                if oldGui then oldGui:Destroy() end
+                local sg = Instance.new("ScreenGui")
+                sg.Name = "FatalityRCFAPrompt"
+                sg.ResetOnSpawn = false
+                sg.IgnoreGuiInset = true
+                sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+                sg.Parent = cg
+                parentGui = sg
+            end)
+            if not parentGui then
+                pcall(function()
+                    local pg = game:GetService("Players").LocalPlayer:FindFirstChildOfClass("PlayerGui")
+                    if not pg then return end
+                    local oldGui = pg:FindFirstChild("FatalityRCFAPrompt")
+                    if oldGui then oldGui:Destroy() end
+                    local sg = Instance.new("ScreenGui")
+                    sg.Name = "FatalityRCFAPrompt"
+                    sg.ResetOnSpawn = false
+                    sg.IgnoreGuiInset = true
+                    sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+                    sg.Parent = pg
+                    parentGui = sg
+                end)
+            end
+            if not parentGui then
+                Library:Notify({
+                    Title = SCRIPT_NAME,
+                    Content = "Unsupported game. RCFA is available in the Games tab.",
+                    Type = "Info",
+                    Duration = 5,
+                })
+                return
+            end
+
+            local overlay = Instance.new("Frame")
+            overlay.Name = "Overlay"
+            overlay.Size = UDim2.fromScale(1, 1)
+            overlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+            overlay.BackgroundTransparency = 0.35
+            overlay.BorderSizePixel = 0
+            overlay.Parent = parentGui
+
+            local card = Instance.new("Frame")
+            card.Name = "Card"
+            card.AnchorPoint = Vector2.new(0.5, 0.5)
+            card.Position = UDim2.fromScale(0.5, 0.5)
+            card.Size = UDim2.fromOffset(430, 210)
+            card.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+            card.BorderSizePixel = 0
+            card.Parent = overlay
+            local corner = Instance.new("UICorner")
+            corner.CornerRadius = UDim.new(0, 10)
+            corner.Parent = card
+
+            local stroke = Instance.new("UIStroke")
+            stroke.Color = Color3.fromRGB(120, 80, 255)
+            stroke.Thickness = 1.5
+            stroke.Transparency = 0.25
+            stroke.Parent = card
+
+            local title = Instance.new("TextLabel")
+            title.BackgroundTransparency = 1
+            title.Position = UDim2.fromOffset(20, 18)
+            title.Size = UDim2.new(1, -40, 0, 28)
+            title.Font = Enum.Font.GothamBold
+            title.TextSize = 22
+            title.TextXAlignment = Enum.TextXAlignment.Left
+            title.TextColor3 = Color3.fromRGB(240, 240, 245)
+            title.Text = "Unsupported game detected"
+            title.Parent = card
+
+            local body = Instance.new("TextLabel")
+            body.BackgroundTransparency = 1
+            body.Position = UDim2.fromOffset(20, 56)
+            body.Size = UDim2.new(1, -40, 0, 78)
+            body.Font = Enum.Font.Gotham
+            body.TextSize = 14
+            body.TextWrapped = true
+            body.TextXAlignment = Enum.TextXAlignment.Left
+            body.TextYAlignment = Enum.TextYAlignment.Top
+            body.TextColor3 = Color3.fromRGB(200, 200, 210)
+            body.Text = "No supported Fatality hub was detected for this game.\n\nDo you want to execute RCFA Football here?\nIf you decline, you can still execute it from the Games tab."
+            body.Parent = card
+
+            local function makeButton(name, text, xScale, color)
+                local b = Instance.new("TextButton")
+                b.Name = name
+                b.AnchorPoint = Vector2.new(xScale, 1)
+                b.Position = UDim2.new(xScale, xScale == 1 and -20 or 20, 1, -20)
+                b.Size = UDim2.fromOffset(180, 38)
+                b.BackgroundColor3 = color
+                b.BorderSizePixel = 0
+                b.AutoButtonColor = true
+                b.Font = Enum.Font.GothamBold
+                b.TextSize = 14
+                b.TextColor3 = Color3.fromRGB(245, 245, 245)
+                b.Text = text
+                b.Parent = card
+                local c = Instance.new("UICorner")
+                c.CornerRadius = UDim.new(0, 8)
+                c.Parent = b
+                return b
+            end
+
+            local decline = makeButton("Decline", "Decline", 0, Color3.fromRGB(55, 55, 62))
+            local execute = makeButton("Execute", "Execute RCFA", 1, Color3.fromRGB(120, 72, 255))
+
+            local closed = false
+            local function close()
+                if closed then return end
+                closed = true
+                pcall(function() parentGui:Destroy() end)
+            end
+
+            decline.MouseButton1Click:Connect(function()
+                close()
+                Library:Notify({
+                    Title = SCRIPT_NAME,
+                    Content = "RCFA was not executed. You can still run it from the Games tab.",
+                    Type = "Info",
+                    Duration = 4,
+                })
+            end)
+
+            execute.MouseButton1Click:Connect(function()
+                close()
+                local okLoad = loadHubFile(RCFA_FILE)
+                if okLoad then
+                    detectedFile = RCFA_FILE
+                    Library:Notify({
+                        Title = SCRIPT_NAME,
+                        Content = "RCFA Football executed (active script for this session).",
+                        Type = "Success",
+                        Duration = 3,
+                    })
+                end
+            end)
+        end
 
         local GAME_BUTTONS = {
+            { Name = "RCFA Football", File = RCFA_FILE, Manual = true, Desc = "Manual execute (no hardcoded Place ID)" },
             { Name = "[Experimental] AP's Testing Place", File = "jdsap_aptestingplace.enc", Place = 124373351654768 },
             { Name = "A Long Flight [BIOMES]", File = "qvmkx_longflight.enc", Place = 129631837832236 },
             { Name = "Build A Boat For Treasure", File = "zjrnt_buildaboat.enc", Place = 537413528 },
@@ -1276,25 +1422,43 @@ Ophyn.new({
                 Content = "Tap a game to teleport there. Rejoin this hub after the teleport to load that game's hub automatically.",
             })
             for _, entry in ipairs(GAME_BUTTONS) do
-                SupportedGamesTab:Button({
-                    Title    = entry.Name,
-                    Desc     = "Place ID " .. tostring(entry.Place),
-                    Icon     = "gamepad-2",
-                    Callback = function()
-                        joinGameEntry(entry)
-                    end
-                })
+                if entry.Place then
+                    SupportedGamesTab:Button({
+                        Title    = entry.Name,
+                        Desc     = "Place ID " .. tostring(entry.Place),
+                        Icon     = "gamepad-2",
+                        Callback = function()
+                            joinGameEntry(entry)
+                        end
+                    })
+                else
+                    SupportedGamesTab:Button({
+                        Title    = entry.Name,
+                        Desc     = entry.Desc or "Manual execute",
+                        Icon     = "gamepad-2",
+                        Callback = function()
+                            Library:Notify({
+                                Title = SCRIPT_NAME,
+                                Content = entry.Name .. " has no hardcoded Place ID (manual execute from Games tab).",
+                                Type = "Info",
+                                Duration = 3,
+                            })
+                        end
+                    })
+                end
             end
         end
 
         for _, entry in ipairs(GAME_BUTTONS) do
             local thisFile = entry.File
             local isActive = detectedFile == thisFile
+            local icon = entry.Place and ("rbxthumb://type=GameIcon&id=" .. tostring(entry.Place) .. "&w=512&h=512") or "football"
             GameList:CreateButton({
                 Name = (isActive and "[ACTIVE] " or "") .. entry.Name,
-                Icon = "rbxthumb://type=GameIcon&id=" .. tostring(entry.Place) .. "&w=512&h=512",
+                Icon = icon,
                 Callback = function()
-                    if not isActive and resolveHub() ~= thisFile then
+                    local canRun = isActive or (resolveHub() == thisFile) or entry.Manual
+                    if not canRun then
                         Library:Notify({
                             Title    = SCRIPT_NAME,
                             Content  = entry.Name .. " is not the current game. Join it first.",
@@ -1303,7 +1467,16 @@ Ophyn.new({
                         })
                         return
                     end
-                    loadHubFile(thisFile)
+                    local okLoad = loadHubFile(thisFile)
+                    if okLoad and entry.Manual then
+                        detectedFile = thisFile
+                        Library:Notify({
+                            Title = SCRIPT_NAME,
+                            Content = entry.Name .. " executed (active script for this session).",
+                            Type = "Success",
+                            Duration = 3,
+                        })
+                    end
                 end,
             })
         end
