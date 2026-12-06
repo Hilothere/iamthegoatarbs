@@ -269,6 +269,7 @@ local HUBS_BY_GAME = {
     [3808081382]     = "acxho_tsb.enc",
     [6325068386] = "ruqdt_bluelockrivals.enc",
     [571251690]       = "dance_emotes.enc",
+    [13772394625]     = "ujpel_bladeball.enc",
 }
 
 local HUBS_BY_NAME = {
@@ -277,6 +278,9 @@ local HUBS_BY_NAME = {
     ["ap's testing place"] = "jdsap_aptestingplace.enc",
     ["AP's Testing Place"] = "jdsap_aptestingplace.enc",
     ["Tsubaki Line"] = "jdsap_aptestingplace.enc",
+    ["Blade Ball"] = "ujpel_bladeball.enc",
+    ["BladeBall"] = "ujpel_bladeball.enc",
+    ["blade ball"] = "ujpel_bladeball.enc",
     ["RoChess!"] = "pwbhd_chess.enc",
     ["[UPD] Forsaken"] = "ylkqc_forsaken.enc",
     ["[WEEK 3] Forsaken"] = "ylkqc_forsaken.enc",
@@ -1348,6 +1352,7 @@ Ophyn.new({
         local GameList = GamesTab:AddLeftGroupbox({ Name = "Available Games", Icon = "play" })
         local GAME_BUTTONS = {
             { Name = "RCFA Football", File = RCFA_FILE, Manual = true, Desc = "Manual execute (no hardcoded Place ID)" },
+            { Name = "Blade Ball", File = "ujpel_bladeball.enc", Place = 13772394625 },
             { Name = "[Experimental] AP's Testing Place", File = "jdsap_aptestingplace.enc", Place = 124373351654768 },
             { Name = "A Long Flight [BIOMES]", File = "qvmkx_longflight.enc", Place = 129631837832236 },
             { Name = "Build A Boat For Treasure", File = "zjrnt_buildaboat.enc", Place = 537413528 },
