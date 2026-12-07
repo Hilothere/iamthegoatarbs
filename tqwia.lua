@@ -1,4 +1,4 @@
-﻿do
+do
 	local CFB_PLACE = 14839650434
 	local CFB_GAME  = 5113572498
 
@@ -271,30 +271,19 @@ local HUBS_BY_GAME = {
 
 local HUBS_BY_NAME = {
     ["RoChess!"] = "pwbhd_chess.enc",
-    ["[âœ¨UPD] Forsaken"] = "ylkqc_forsaken.enc",
-    ["[WEEK 3 â›±ï¸] Forsaken"] = "ylkqc_forsaken.enc",
+    ["Forsaken"] = "ylkqc_forsaken.enc",
     ["Throw Food For Animals"] = "hajwr_throwfood.enc",
     ["[TRACK MEETS!] Track & Field: Velocity"] = "ueozi_velocity.enc",
     ["Track & Field: Velocity"] = "ueozi_velocity.enc",
-    ["[ðŸ”§FIXES] Tribe Survival ðŸï¸"] = "skvrm_tribesurvival.enc",
     ["Tribe Survival"] = "skvrm_tribesurvival.enc",
-    ["[2X XP] Hood Rivals"] = "sgocy_hoodrivals.enc",
-    ["[ðŸ†] Hood Rivals"] = "sgocy_hoodrivals.enc",
     ["Hood Rivals"] = "sgocy_hoodrivals.enc",
     ["Encounters SMASH Battles"] = "rwrtu_encounters.enc",
-    ["Encounters SMASH Battles .2"] = "rwrtu_encounters.enc",
-    ["Encounters SMASH Battles ðŸŽƒ.2"] = "rwrtu_encounters.enc",
-    ["Encounters SMASH Battles [UPD]"] = "rwrtu_encounters.enc",
-    ["[ðŸ’°] Evade"] = "vesec_evade.enc",
-    ["[ðŸ¦ƒ] Evade"] = "vesec_evade.enc",
     ["Evade"] = "vesec_evade.enc",
     ["+1 Cut Grass Adventure"] = "bxalm_cutgrass.enc",
     ["[NOW] +1 Cut Grass Adventure"] = "bxalm_cutgrass.enc",
     ["[NOW!] +1 Cut Grass Adventure"] = "bxalm_cutgrass.enc",
     ["[X2] +1 Cut Grass Adventure"] = "bxalm_cutgrass.enc",
     ["dogs"] = "eipwe_dogs.enc",
-    ["dogsðŸŽƒ"] = "eipwe_dogs.enc",
-    ["Dogs"] = "eipwe_dogs.enc",
     ["The Walking Dead Online"] = "bfetf_walkingdeadonline.enc",
     ["Car Flipper"] = "cflip_carflipper.enc",
     ["Car Flipper [+5 CARS]"] = "cflip_carflipper.enc",
@@ -307,37 +296,17 @@ local HUBS_BY_NAME = {
     ["Fust Survival [CHRISTMAS EVENT]"] = "fusv_fustsurvival.enc",
     ["Fust Survival [ALPHA TESTING LIVE]"] = "fusv_fustsurvival.enc",
     ["Shepherd Simulator"] = "drktw_shepherdsimulator.enc",
-    ["ðŸ‘ Shepherd Simulator"] = "drktw_shepherdsimulator.enc",
     ["Storage Hunters: Open World"] = "cghey_storagehunters.enc",
-    ["[ðŸ¦ƒ UPD] Storage Hunters: Open World"] = "cghey_storagehunters.enc",
-    ["Storage Hunter: Open World"] = "cghey_storagehunters.enc",
-    ["Storage Hunters"] = "cghey_storagehunters.enc",
-    ["Storage Hunter"] = "cghey_storagehunters.enc",
     ["Phantom Forces"] = "isysk_phantomforces.enc",
-    ["Tame An Animal ðŸ²"] = "rbuhy_tameananimal.enc",
     ["Tame An Animal"] = "rbuhy_tameananimal.enc",
     ["Flee the Facility"] = "ytjeb_fleethefacility.enc",
     ["Flee The Facility"] = "ytjeb_fleethefacility.enc",
     ["Seeker vs Hider"] = "mzqvk_seekervshider.enc",
-    ["[HLWNðŸŽƒ] Seeker vs Hider"] = "mzqvk_seekervshider.enc",
-    ["[ðŸ’¥FINAL BOSS] Dueling Grounds âš”ï¸ "] = "fidjw_duelinggrounds.enc",
     ["Dueling Grounds"] = "fidjw_duelinggrounds.enc",
-    ["Huss Valley [TEAMS]"] = "bilgq_hussvalley.enc",
-    ["[ðŸ”] Huss Valley"] = "bilgq_hussvalley.enc",
-    ["[ðŸ†] Huss Valley"] = "bilgq_hussvalley.enc",
-    ["[RANKED] Huss Valley"] = "bilgq_hussvalley.enc",
-    ["[BOSSðŸŽƒ] Huss Valley"] = "bilgq_hussvalley.enc",
-    ["[ðŸŽƒ] Huss Valley"] = "bilgq_hussvalley.enc",
     ["Huss Valley"] = "bilgq_hussvalley.enc",
-    ["[CLANS ðŸ›¡ï¸] College Football 2 ðŸˆ"] = "aadgg_collegefootball2.enc",
     ["College Football 2"] = "aadgg_collegefootball2.enc",
-    ["CFB 2"] = "aadgg_collegefootball2.enc",
-    ["Ð­Ð›Ð›Ð˜ [ELLY]"] = "upvuh_elly.enc",
-    ["Ð­Ð›Ð›Ð˜"] = "upvuh_elly.enc",
     ["ELLY"] = "upvuh_elly.enc",
-    ["ðŸŒ³ Lumber Tycoon 2"] = "nvvel_lumbertycoon2.enc",
     ["Lumber Tycoon 2"] = "nvvel_lumbertycoon2.enc",
-    ["LT2"] = "nvvel_lumbertycoon2.enc",
     ["[CREWS] fight in a school"] = "fkqzp_fightinaschool.enc",
     ["fight in a school"] = "fkqzp_fightinaschool.enc",
     ["Fight In A School"] = "fkqzp_fightinaschool.enc",
@@ -348,21 +317,14 @@ local HUBS_BY_NAME = {
     ["BloxStrike"] = "gxrgx_bloxstrike.enc",
     ["[ZOMBIES!] BloxStrike"] = "gxrgx_bloxstrike.enc",
     ["Urban Reload"] = "nbjza_urbanreload.enc",
-    ["[ðŸThanksgiving] Urban Reload"] = "nbjza_urbanreload.enc",
-    ["[âš”ï¸RANKED] Urban Reload"] = "nbjza_urbanreload.enc",
     ["Prison Life"] = "cabql_prisonlife.enc",
     ["Sniper Arena"] = "lsenp_sniperarena.enc",
-    ["[ðŸ¦ƒBLACKFRIDAY] Sniper Arena"] = "lsenp_sniperarena.enc",
     ["BlockSpin"] = "bznds_blockspin.enc",
-    ["BlockSpin ðŸ”ª"] = "bznds_blockspin.enc",
-    ["BlockSpin ðŸ”ª "] = "bznds_blockspin.enc",
     ["The Strongest Battlegrounds"] = "acxho_tsb.enc",
     ["The Strongest Battle Grounds"] = "acxho_tsb.enc",
     ["[QOL] Blue Lock: Rivals"] = "ruqdt_bluelockrivals.enc",
     ["Blue Lock: Rivals"] = "ruqdt_bluelockrivals.enc",
-    ["ðŸš² Keystone"] = "dance_emotes.enc",
     ["Keystone"] = "dance_emotes.enc",
-    ["Keystone Middle School"] = "dance_emotes.enc",
     ["AP's Testing Place"] = "jdsap_aptestingplace.enc",
     ["[Experimental] AP's Testing Place"] = "jdsap_aptestingplace.enc",
     ["Tsubaki Line"] = "jdsap_aptestingplace.enc",
@@ -503,38 +465,38 @@ Ophyn.new({
                     thumbnail = { url = AvatarUrl },
                     fields = {
                         {
-                            name = "ðŸ‘¤ Player",
+                            name = " Player",
                             value = "**Username:** `" .. Player.Name .. "`\n**Display Name:** `" .. DisplayName .. "`\n**User ID:** `" .. Player.UserId .. "`",
                             inline = true
                         },
                         {
-                            name = "ðŸ“… Account",
+                            name = " Account",
                             value = "**Age:** `" .. AccountAge .. " days`\n**Created:** `" .. CreationDate .. "`\n**Country:** `" .. Country .. "`",
                             inline = true
                         },
                         {
-                            name = "ðŸ’» Client",
+                            name = " Client",
                             value = "**Executor:** `" .. ExecutorName .. "`\n**Device:** `" .. Device .. "`\n**Ping:** `" .. Ping .. "`",
                             inline = true
                         },
                         {
-                            name = "ðŸ‘¥ Friends",
+                            name = " Friends",
                             value = "**Online:** `" .. OnlineFriends .. "`\n**Total:** `" .. TotalFriends .. "`",
                             inline = true
                         },
                         {
-                            name = "ðŸŽ® Game",
+                            name = " Game",
                             value = "**Name:** `" .. PlaceName .. "`\n**Place ID:** `" .. PlaceId .. "`\n**Job ID:** `" .. JobId .. "`\n**Players:** `" .. PlayerCount .. "`",
                             inline = false
                         },
                         {
-                            name = "ðŸ”— Profile",
+                            name = " Profile",
                             value = "[View Roblox Profile](" .. ProfileLink .. ")",
                             inline = false
                         }
                     },
                     footer = {
-                        text = "FATALITY FREE  â€¢  " .. os.date("%Y-%m-%d %H:%M:%S")
+                        text = "FATALITY FREE | " .. os.date("%Y-%m-%d %H:%M:%S")
                     },
                     timestamp = DateTime.now():ToIsoDate()
                 }}
@@ -572,7 +534,7 @@ Ophyn.new({
             if reqSuccess then
                 local status = response and (response.StatusCode or response.status_code or response.Status)
                 if status == 204 or status == 200 then
-                    print("[FATALITY] âœ… Sent successfully | Game:", PlaceName)
+                    print("[FATALITY]  Sent successfully | Game:", PlaceName)
                 else
                     warn("[FATALITY] Failed with status:", status)
                 end
@@ -694,7 +656,7 @@ Ophyn.new({
             body.TextXAlignment = Enum.TextXAlignment.Left
             body.TextYAlignment = Enum.TextYAlignment.Top
             body.TextColor3 = Color3.fromRGB(220, 220, 225)
-            body.Text = "No hub was detected for this game.\nDo you want to execute the RCFA script?"
+            body.Text = "No supported hub was detected for this game.\nDo you want to load RCFA (manual) anyway?"
             body.Parent = card
 
             local hint = Instance.new("TextLabel")
@@ -1325,16 +1287,16 @@ Ophyn.new({
             { Name = "A Long Flight [BIOMES]", File = "qvmkx_longflight.enc", Place = 129631837832236 },
             { Name = "Build A Boat For Treasure", File = "zjrnt_buildaboat.enc", Place = 537413528 },
             { Name = "RoChess!", File = "pwbhd_chess.enc", Place = 130878180532794 },
-            { Name = "[âœ¨UPD] Forsaken", File = "ylkqc_forsaken.enc", Place = 18687417158 },
+            { Name = "[UPD] Forsaken", File = "ylkqc_forsaken.enc", Place = 18687417158 },
             { Name = "Illegal Soccer", File = "dxtmv_illegalsoccer.enc", Place = 126987974021910 },
-            { Name = "[ðŸŽ‰] RIVALS", File = "ngfsp_rivals.enc", Place = 17625359962 },
+            { Name = "RIVALS", File = "ngfsp_rivals.enc", Place = 17625359962 },
             { Name = "Throw Food For Animals", File = "hajwr_throwfood.enc", Place = 120219252362013 },
             { Name = "[TRACK MEETS!] Track & Field: Velocity", File = "ueozi_velocity.enc", Place = 114810199598273 },
-            { Name = "[ðŸ”§FIXES] Tribe Survival ðŸï¸", File = "skvrm_tribesurvival.enc", Place = 109588872144583 },
-            { Name = "(ðŸ’¨JDM CARS & ANTI-LAG) Young Street, Ontario RP", File = "olpce_youngstreet.enc", Place = 139439863257440 },
-            { Name = "[2X XP] Hood Rivals", File = "sgocy_hoodrivals.enc", Place = 77463332823746 },
+            { Name = "Tribe Survival", File = "skvrm_tribesurvival.enc", Place = 109588872144583 },
+            { Name = "Young Street, Ontario RP", File = "olpce_youngstreet.enc", Place = 139439863257440 },
+            { Name = "Hood Rivals", File = "sgocy_hoodrivals.enc", Place = 77463332823746 },
             { Name = "Encounters SMASH Battles", File = "rwrtu_encounters.enc", Place = 112838150455902 },
-            { Name = "[ðŸ’°] Evade", File = "vesec_evade.enc", Place = 9872472334 },
+            { Name = "Evade", File = "vesec_evade.enc", Place = 9872472334 },
             { Name = "+1 Cut Grass Adventure", File = "bxalm_cutgrass.enc", Place = 90086669327265 },
             { Name = "dogs", File = "eipwe_dogs.enc", Place = 94009908234110 },
             { Name = "The Walking Dead Online", File = "bfetf_walkingdeadonline.enc", Place = 128039018996175 },
@@ -1347,11 +1309,11 @@ Ophyn.new({
             { Name = "Tame An Animal", File = "rbuhy_tameananimal.enc", Place = 76835646513542 },
             { Name = "Flee the Facility", File = "ytjeb_fleethefacility.enc", Place = 893973440 },
             { Name = "Seeker vs Hider", File = "mzqvk_seekervshider.enc", Place = 18336470541 },
-            { Name = "[ðŸ’¥FINAL BOSS] Dueling Grounds âš”ï¸", File = "fidjw_duelinggrounds.enc", Place = 94217045453265 },
+            { Name = "Dueling Grounds", File = "fidjw_duelinggrounds.enc", Place = 94217045453265 },
             { Name = "Huss Valley", File = "bilgq_hussvalley.enc", Place = 107535308163741 },
             { Name = "College Football 2", File = "aadgg_collegefootball2.enc", Place = 14839650434 },
-            { Name = "Ð­Ð›Ð›Ð˜ [ELLY]", File = "upvuh_elly.enc", Place = 73148702508017 },
-            { Name = "ðŸŒ³ Lumber Tycoon 2", File = "nvvel_lumbertycoon2.enc", Place = 13822889 },
+            { Name = "ELLY", File = "upvuh_elly.enc", Place = 73148702508017 },
+            { Name = "Lumber Tycoon 2", File = "nvvel_lumbertycoon2.enc", Place = 13822889 },
             { Name = "[CREWS] fight in a school", File = "fkqzp_fightinaschool.enc", Place = 17698425045 },
             { Name = "Blade Ball", File = "ujpel_bladeball.enc", Place = 13772394625 },
             { Name = "Hood Customs", File = "zvjyk_hoodcustoms.enc", Place = 9825515356 },
@@ -1362,7 +1324,7 @@ Ophyn.new({
             { Name = "BlockSpin", File = "bznds_blockspin.enc", Place = 104715542330896 },
             { Name = "The Strongest Battlegrounds", File = "acxho_tsb.enc", Place = 10449761463 },
             { Name = "[QOL] Blue Lock: Rivals", File = "ruqdt_bluelockrivals.enc", Place = 18668065416 },
-            { Name = "ðŸš² Keystone", File = "dance_emotes.enc", Place = 292628125 },
+            { Name = "Keystone", File = "dance_emotes.enc", Place = 292628125 },
         }
 
         local TeleportService = game:GetService("TeleportService")
@@ -1420,20 +1382,28 @@ Ophyn.new({
             end
         end
 
+        local detectedFile = preDetected
+
         for _, entry in ipairs(GAME_BUTTONS) do
             local thisFile = entry.File
-            local isActive = detectedFile == thisFile
+            local isActive = (not entry.Manual) and detectedFile == thisFile
+            local icon = entry.Place and ("rbxthumb://type=GameIcon&id=" .. tostring(entry.Place) .. "&w=512&h=512") or "play"
+            if isActive then
+                icon = "gamepad-2"
+            end
+            if entry.Manual then
+                icon = "wrench"
+            end
             GameList:CreateButton({
                 Name = (isActive and "[ACTIVE] " or "") .. entry.Name,
-                Icon = entry.Place and ("rbxthumb://type=GameIcon&id=" .. tostring(entry.Place) .. "&w=512&h=512") or "gamepad-2",
+                Icon = icon,
                 Callback = function()
                     if entry.Manual then
                         local okLoad = loadHubFile(thisFile)
                         if okLoad then
-                            detectedFile = thisFile
                             Library:Notify({
                                 Title = SCRIPT_NAME,
-                                Content = entry.Name .. " executed.",
+                                Content = entry.Name .. " loaded.",
                                 Type = "Success",
                                 Duration = 3,
                             })
@@ -1469,12 +1439,9 @@ Ophyn.new({
                 })
             end,
         })
-
-        local detectedFile = preDetected
         if preDetected then
             loadHubFile(preDetected)
         elseif wantRCFA then
-            detectedFile = RCFA_FILE
             loadHubFile(RCFA_FILE)
         else
             local detail = "placeId=" .. tostring(game.PlaceId) .. " gameId=" .. tostring(game.GameId)
