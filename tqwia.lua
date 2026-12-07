@@ -1,6 +1,3 @@
--- FATALITY pre-init: College Football 2 anti-cheat bypass.
--- This is intentionally the first thing in the loader so it initializes before
--- Ophyn creates the UI. Other games are untouched.
 do
 	local CFB_PLACE = 14839650434
 	local CFB_GAME  = 5113572498
@@ -116,8 +113,6 @@ do
 					)
 				)
 
-				-- Bounded wait: never block the loader forever if the service is
-				-- unavailable. The loader continues as soon as this finishes.
 				local acDeadline = os.clock() + 6
 				repeat
 					pcall(function()
@@ -227,6 +222,7 @@ local HUBS_BY_PLACE = {
     [18668065416] = "ruqdt_bluelockrivals.enc",
     [292628125]       = "dance_emotes.enc",
     [124373351654768] = "jdsap_aptestingplace.enc",
+    [13687899540] = "gfwar_coldwar.enc",
 }
 
 local HUBS_BY_GAME = {
@@ -370,6 +366,7 @@ local HUBS_BY_NAME = {
     ["AP's Testing Place"] = "jdsap_aptestingplace.enc",
     ["[Experimental] AP's Testing Place"] = "jdsap_aptestingplace.enc",
     ["Tsubaki Line"] = "jdsap_aptestingplace.enc",
+    ["Guerra Fria"] = "gfwar_coldwar.enc",
 
 }
 
@@ -1324,6 +1321,7 @@ Ophyn.new({
         local GAME_BUTTONS = {
             { Name = "RCFA Football", File = RCFA_FILE, Manual = true, Desc = "Manual execute (no hardcoded Place ID)" },
             { Name = "[Experimental] AP's Testing Place", File = "jdsap_aptestingplace.enc", Place = 124373351654768 },
+            { Name = "Guerra Fria", File = "gfwar_coldwar.enc", Place = 13687899540 },
             { Name = "A Long Flight [BIOMES]", File = "qvmkx_longflight.enc", Place = 129631837832236 },
             { Name = "Build A Boat For Treasure", File = "zjrnt_buildaboat.enc", Place = 537413528 },
             { Name = "RoChess!", File = "pwbhd_chess.enc", Place = 130878180532794 },
